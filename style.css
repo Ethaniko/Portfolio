@@ -1,4 +1,3 @@
-/* style.css */
 * {
     margin: 0;
     padding: 0;
@@ -25,7 +24,6 @@
     --code-orange: #f78c6c;
 }
 
-/* Light theme variables */
 [data-theme="light"] {
     --bg-primary: #ffffff;
     --bg-secondary: #f8f9fa;
@@ -59,7 +57,6 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Background Effects */
 .gradient-bg {
     position: fixed;
     top: 0;
@@ -68,14 +65,14 @@ body {
     height: 100%;
     pointer-events: none;
     z-index: -1;
-    background: 
+    background:
         radial-gradient(ellipse at 20% 20%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
         radial-gradient(ellipse at 80% 80%, rgba(0, 255, 136, 0.02) 0%, transparent 50%);
     transition: opacity 0.3s ease;
 }
 
 [data-theme="light"] .gradient-bg {
-    background: 
+    background:
         radial-gradient(ellipse at 20% 20%, rgba(0, 204, 106, 0.05) 0%, transparent 50%),
         radial-gradient(ellipse at 80% 80%, rgba(0, 204, 106, 0.03) 0%, transparent 50%);
 }
@@ -109,13 +106,11 @@ body {
     opacity: 0.3;
 }
 
-/* Selection */
 ::selection {
     background: var(--accent);
     color: var(--bg-primary);
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -133,12 +128,11 @@ body {
     background: var(--accent);
 }
 
-/* Navigation */
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 8%;
+    padding: 18px 6%;
     position: fixed;
     width: 100%;
     top: 0;
@@ -164,7 +158,7 @@ nav.scrolled {
 
 .logo {
     font-family: 'Fira Code', monospace;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     font-weight: 600;
     color: var(--accent);
     text-shadow: 0 0 20px var(--accent-glow);
@@ -173,7 +167,7 @@ nav.scrolled {
 nav ul {
     display: flex;
     list-style: none;
-    gap: 35px;
+    gap: 28px;
 }
 
 nav a {
@@ -207,14 +201,14 @@ nav a:hover::after {
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .theme-toggle {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 10px;
+    padding: 9px;
     cursor: pointer;
     color: var(--text-secondary);
     display: flex;
@@ -250,9 +244,9 @@ nav a:hover::after {
     align-items: center;
     gap: 8px;
     font-family: 'Fira Code', monospace;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--accent);
-    padding: 8px 15px;
+    padding: 7px 14px;
     background: var(--accent-dim);
     border-radius: 20px;
     border: 1px solid rgba(0, 255, 136, 0.2);
@@ -263,8 +257,8 @@ nav a:hover::after {
 }
 
 .status-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     background: var(--accent);
     border-radius: 50%;
     animation: pulse 2s infinite;
@@ -272,42 +266,41 @@ nav a:hover::after {
 }
 
 @keyframes pulse {
-    0%, 100% { 
-        opacity: 1; 
+    0%, 100% {
+        opacity: 1;
         transform: scale(1);
     }
-    50% { 
-        opacity: 0.6; 
+    50% {
+        opacity: 0.6;
         transform: scale(0.9);
     }
 }
 
-/* Hero Section */
 .hero {
     min-height: 100vh;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    padding: 120px 8% 100px;
-    gap: 80px;
+    padding: 110px 6% 80px;
+    gap: 60px;
 }
 
 .hero-content {
-    max-width: 600px;
+    max-width: 580px;
 }
 
 .terminal-tag {
     font-family: 'Fira Code', monospace;
     color: var(--text-dim);
-    font-size: 0.9rem;
-    margin-bottom: 25px;
+    font-size: 0.88rem;
+    margin-bottom: 20px;
     letter-spacing: 0.5px;
 }
 
 .hero h1 {
-    font-size: 3.8rem;
+    font-size: 3.4rem;
     font-weight: 700;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
     line-height: 1.15;
     letter-spacing: -1px;
 }
@@ -329,13 +322,14 @@ nav a:hover::after {
 
 .typed-text {
     font-family: 'Fira Code', monospace;
-    font-size: 0.95rem;
-    margin-bottom: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
     background: var(--bg-card);
-    padding: 18px 22px;
+    padding: 16px 20px;
     border-radius: 8px;
     border-left: 3px solid var(--accent);
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    line-height: 2;
 }
 
 [data-theme="light"] .typed-text {
@@ -349,21 +343,21 @@ nav a:hover::after {
 
 .subtitle {
     color: var(--text-secondary);
-    font-size: 1.15rem;
-    margin-bottom: 35px;
-    line-height: 1.7;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+    line-height: 1.75;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 20px;
-    margin-bottom: 40px;
+    gap: 16px;
+    margin-bottom: 32px;
 }
 
 .btn {
     font-family: 'Fira Code', monospace;
-    font-size: 0.9rem;
-    padding: 16px 32px;
+    font-size: 0.88rem;
+    padding: 14px 28px;
     border-radius: 6px;
     text-decoration: none;
     transition: all 0.3s;
@@ -398,15 +392,14 @@ nav a:hover::after {
     transform: translateY(-4px);
 }
 
-/* Social Links */
 .social-links {
     display: flex;
-    gap: 20px;
+    gap: 14px;
 }
 
 .social-link {
     color: var(--text-secondary);
-    padding: 12px;
+    padding: 10px;
     background: var(--bg-card);
     border-radius: 8px;
     border: 1px solid var(--border);
@@ -427,29 +420,28 @@ nav a:hover::after {
     box-shadow: 0 10px 30px rgba(0, 204, 106, 0.2);
 }
 
-/* Terminal */
 .hero-terminal {
     background: var(--bg-secondary);
     border-radius: 12px;
     border: 1px solid var(--border);
     overflow: hidden;
-    box-shadow: 
+    box-shadow:
         0 25px 80px rgba(0, 0, 0, 0.6),
         0 0 60px var(--accent-glow);
 }
 
 [data-theme="light"] .hero-terminal {
-    box-shadow: 
+    box-shadow:
         0 25px 80px rgba(0, 0, 0, 0.1),
         0 0 40px var(--accent-glow);
 }
 
 .terminal-header {
     background: #111;
-    padding: 14px 18px;
+    padding: 12px 16px;
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -459,7 +451,7 @@ nav a:hover::after {
 
 .terminal-buttons {
     display: flex;
-    gap: 8px;
+    gap: 7px;
 }
 
 .term-btn {
@@ -474,15 +466,15 @@ nav a:hover::after {
 
 .terminal-title {
     font-family: 'Fira Code', monospace;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--text-dim);
 }
 
 .terminal-body {
-    padding: 25px;
+    padding: 22px;
     font-family: 'Fira Code', monospace;
-    font-size: 0.9rem;
-    line-height: 2;
+    font-size: 0.88rem;
+    line-height: 1.9;
 }
 
 .prompt {
@@ -493,7 +485,7 @@ nav a:hover::after {
 
 .output {
     color: var(--text-secondary);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     padding-left: 22px;
 }
 
@@ -502,9 +494,8 @@ nav a:hover::after {
     animation: blink 1s infinite;
 }
 
-/* Sections */
 section {
-    padding: 120px 8%;
+    padding: 100px 6%;
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.6s ease, transform 0.6s ease;
@@ -518,8 +509,8 @@ section.visible {
 .section-header {
     display: flex;
     align-items: center;
-    gap: 18px;
-    margin-bottom: 60px;
+    gap: 16px;
+    margin-bottom: 50px;
 }
 
 .section-header.center {
@@ -529,12 +520,12 @@ section.visible {
 .section-number {
     font-family: 'Fira Code', monospace;
     color: var(--accent);
-    font-size: 1rem;
+    font-size: 0.95rem;
 }
 
 .section-header h2 {
     font-family: 'Fira Code', monospace;
-    font-size: 1.8rem;
+    font-size: 1.7rem;
     font-weight: 600;
 }
 
@@ -542,41 +533,40 @@ section.visible {
     flex: 1;
     height: 1px;
     background: linear-gradient(90deg, var(--border-light), transparent);
-    max-width: 350px;
+    max-width: 320px;
 }
 
 .code-comment {
     font-family: 'Fira Code', monospace;
     color: var(--text-dim);
-    font-size: 0.9rem;
-    margin-bottom: 25px;
+    font-size: 0.88rem;
+    margin-bottom: 22px;
 }
 
-/* About */
 .about-content {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
-    gap: 80px;
-    max-width: 1100px;
+    gap: 70px;
+    max-width: 1050px;
 }
 
 .about-text p {
     color: var(--text-secondary);
-    margin-bottom: 22px;
-    font-size: 1.05rem;
+    margin-bottom: 20px;
+    font-size: 1rem;
 }
 
 .skills-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 14px;
 }
 
 .skill-item {
     font-family: 'Fira Code', monospace;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-secondary);
-    padding: 10px 0;
+    padding: 8px 0;
     transition: color 0.3s;
 }
 
@@ -586,18 +576,19 @@ section.visible {
 
 .skill-arrow {
     color: var(--accent);
-    margin-right: 12px;
+    margin-right: 10px;
 }
 
-/* Experience */
 .experience-container {
-    max-width: 850px;
-    margin: 0 auto;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
 }
 
 .experience-card {
     position: relative;
-    padding-left: 35px;
+    padding-left: 32px;
 }
 
 .exp-line {
@@ -613,16 +604,16 @@ section.visible {
     position: absolute;
     left: 0;
     top: 8px;
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     background: var(--accent);
     border-radius: 50%;
-    box-shadow: 0 0 25px var(--accent);
+    box-shadow: 0 0 20px var(--accent);
 }
 
 .exp-content {
     background: var(--bg-card);
-    padding: 35px;
+    padding: 30px;
     border-radius: 12px;
     border: 1px solid var(--border);
     transition: border-color 0.3s;
@@ -636,13 +627,13 @@ section.visible {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 12px;
 }
 
 .exp-header h3 {
-    font-size: 1.25rem;
+    font-size: 1.18rem;
 }
 
 .exp-header a {
@@ -664,56 +655,55 @@ section.visible {
 .exp-date {
     font-family: 'Fira Code', monospace;
     color: var(--text-dim);
-    font-size: 0.85rem;
+    font-size: 0.83rem;
 }
 
 .exp-list {
     list-style: none;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .exp-list li {
     color: var(--text-secondary);
-    margin-bottom: 14px;
-    font-size: 0.98rem;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
 }
 
 .list-arrow {
     color: var(--accent);
-    margin-right: 12px;
+    margin-right: 10px;
 }
 
 .exp-status {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     font-family: 'Fira Code', monospace;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: var(--accent);
-    padding: 12px 18px;
+    padding: 10px 16px;
     background: var(--accent-dim);
     border-radius: 6px;
     width: fit-content;
 }
 
 .status-indicator {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--accent);
     animation: pulse 2s infinite;
 }
 
-/* Projects */
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
 }
 
 .project-card {
     background: var(--bg-card);
-    padding: 32px;
+    padding: 28px;
     border-radius: 12px;
     border: 1px solid var(--border);
     transition: all 0.4s;
@@ -723,7 +713,7 @@ section.visible {
 }
 
 .project-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
     border-color: var(--accent);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px var(--accent-glow);
 }
@@ -746,7 +736,7 @@ section.visible {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
 }
 
 .folder-icon {
@@ -755,14 +745,14 @@ section.visible {
 
 .project-links {
     display: flex;
-    gap: 15px;
+    gap: 12px;
 }
 
 .project-icon {
     color: var(--text-secondary);
     text-decoration: none;
     transition: all 0.3s;
-    padding: 5px;
+    padding: 4px;
 }
 
 .project-icon:hover {
@@ -772,15 +762,15 @@ section.visible {
 
 .featured-tag {
     font-family: 'Fira Code', monospace;
-    font-size: 0.75rem;
+    font-size: 0.73rem;
     color: var(--accent);
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     display: block;
 }
 
 .project-card h3 {
-    font-size: 1.35rem;
-    margin-bottom: 18px;
+    font-size: 1.25rem;
+    margin-bottom: 14px;
     color: var(--text-primary);
     transition: color 0.3s;
 }
@@ -791,8 +781,8 @@ section.visible {
 
 .project-card p {
     color: var(--text-secondary);
-    font-size: 0.98rem;
-    margin-bottom: 28px;
+    font-size: 0.95rem;
+    margin-bottom: 22px;
     flex: 1;
     line-height: 1.7;
 }
@@ -800,14 +790,14 @@ section.visible {
 .project-tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 .project-tech span {
     font-family: 'Fira Code', monospace;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--text-dim);
-    padding: 5px 12px;
+    padding: 4px 10px;
     background: rgba(255, 255, 255, 0.03);
     border-radius: 4px;
 }
@@ -818,41 +808,40 @@ section.visible {
 
 .more-projects {
     text-align: center;
-    margin-top: 50px;
+    margin-top: 44px;
 }
 
-/* Contact */
 .contact {
     text-align: center;
-    padding: 150px 8%;
+    padding: 120px 6%;
 }
 
 .contact-content {
-    max-width: 650px;
+    max-width: 600px;
     margin: 0 auto;
 }
 
 .contact-title {
-    font-size: 2rem;
-    margin-bottom: 20px;
+    font-size: 1.9rem;
+    margin-bottom: 18px;
     color: var(--text-primary);
 }
 
 .contact-content > p {
     color: var(--text-secondary);
-    font-size: 1.1rem;
-    margin-bottom: 45px;
+    font-size: 1.05rem;
+    margin-bottom: 38px;
     line-height: 1.8;
 }
 
 .contact-alt {
-    margin-top: 50px;
+    margin-top: 44px;
 }
 
 .contact-socials {
-    margin-top: 15px;
+    margin-top: 14px;
     font-family: 'Fira Code', monospace;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
 }
 
 .contact-socials a {
@@ -867,12 +856,11 @@ section.visible {
 
 .separator {
     color: var(--text-dim);
-    margin: 0 15px;
+    margin: 0 14px;
 }
 
-/* Footer */
 footer {
-    padding: 50px 8%;
+    padding: 40px 6%;
     border-top: 1px solid var(--border);
     text-align: center;
 }
@@ -881,12 +869,12 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 25px;
+    gap: 20px;
 }
 
 .footer-text {
     font-family: 'Fira Code', monospace;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-dim);
 }
 
@@ -896,7 +884,7 @@ footer {
 
 .back-to-top {
     font-family: 'Fira Code', monospace;
-    font-size: 0.85rem;
+    font-size: 0.83rem;
     color: var(--text-secondary);
     text-decoration: none;
     transition: color 0.3s;
@@ -906,79 +894,87 @@ footer {
     color: var(--accent);
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
     .hero {
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 60px;
+        gap: 50px;
+        padding: 100px 6% 70px;
     }
-    
+
     .hero-content {
         max-width: 100%;
     }
-    
+
     .hero-buttons {
         justify-content: center;
     }
-    
+
     .social-links {
         justify-content: center;
     }
-    
+
     .hero-terminal {
-        max-width: 550px;
+        max-width: 520px;
         margin: 0 auto;
     }
-    
+
     .about-content {
         grid-template-columns: 1fr;
-        gap: 50px;
+        gap: 40px;
     }
 }
 
 @media (max-width: 768px) {
     .hero h1 {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
     }
-    
+
     nav ul {
         display: none;
     }
-    
+
     .theme-toggle {
         padding: 8px;
     }
-    
+
     .nav-status {
-        font-size: 0.75rem;
-        padding: 6px 12px;
+        font-size: 0.72rem;
+        padding: 6px 11px;
     }
-    
+
     .hero-buttons {
         flex-direction: column;
         align-items: center;
     }
-    
+
     .btn {
         width: 100%;
-        max-width: 280px;
+        max-width: 260px;
         text-align: center;
     }
-    
+
     .exp-header {
         flex-direction: column;
     }
-    
+
     .section-header h2 {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
     }
-    
+
     .project-grid {
         grid-template-columns: 1fr;
     }
-    
+
     section {
-        padding: 80px 6%;
+        padding: 70px 5%;
+    }
+
+    .contact {
+        padding: 90px 5%;
+    }
+
+    footer {
+        padding: 34px 5%;
     }
 }
