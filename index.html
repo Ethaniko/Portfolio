@@ -7,7 +7,7 @@
   <!-- Primary Meta -->
   <title>Ahmad Adeel — Full-Stack Developer (Ethaniko)</title>
   <meta name="title" content="Ahmad Adeel — Full-Stack Developer" />
-  <meta name="description" content="Ahmad Adeel, also known as Ethaniko, is a 16-year-old full-stack developer building production web applications in React, Node.js and Python — from UI to database." />
+  <meta name="description" content="Ahmad Adeel, also known as Ethaniko, is a 17-year-old full-stack developer building production web applications in React, Node.js and Python — from UI to database." />
   <meta name="keywords" content="Ahmad Adeel, Ethaniko, full stack developer, web developer, React developer, Node.js developer, Pakistan developer, portfolio" />
   <meta name="author" content="Ahmad Adeel" />
   <meta name="robots" content="index, follow" />
@@ -151,7 +151,7 @@
             </h1>
 
             <p class="hero-description reveal reveal-delay-2">
-              16 years old, working as a full-stack developer — React on the
+              17 years old, working as a full-stack developer — React on the
               frontend, Node.js and Python on the backend. Known online as
               <strong>Ethaniko</strong>.
             </p>
@@ -213,7 +213,7 @@
                 </div>
                 <div class="tb-row">
                   <dt>Rev.</dt>
-                  <dd>2026.07</dd>
+                  <dd>2026.09</dd>
                 </div>
               </dl>
             </div>
@@ -235,7 +235,7 @@
           <div class="about-text reveal reveal-delay-1">
             <p>
               I'm <span class="highlight">Ahmad Adeel</span>, known online as
-              Ethaniko — a 16-year-old full-stack developer. I build complete
+              Ethaniko — a 17-year-old full-stack developer. I build complete
               web applications: frontend interfaces, backend logic, and the
               database schema underneath them.
             </p>
@@ -436,7 +436,6 @@
       </div>
     </section>
 
-    <!-- -------- CONTACT -------- -->
     <section id="contact" aria-label="Contact" class="contact-section">
       <div class="container contact-content">
         <div class="section-header centered reveal">
@@ -471,19 +470,16 @@
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
   <footer role="contentinfo">
     <div class="container">
       <p>&copy; 2026 Ahmad Adeel (Ethaniko) — Full-Stack Developer</p>
     </div>
   </footer>
 
-  <!-- ==================== SCRIPTS ==================== -->
   <script>
     (function () {
       'use strict';
 
-      /* ---------- Theme ---------- */
       const themeToggle = document.getElementById('themeToggle');
       const html = document.documentElement;
       const savedTheme = localStorage.getItem('theme');
@@ -505,7 +501,6 @@
         document.getElementById('themeColorMeta').setAttribute('content', next === 'dark' ? '#0B2340' : '#F3EFE4');
       });
 
-      /* ---------- Nav: scroll shadow & active link ---------- */
       const navbar = document.getElementById('navbar');
       const sections = document.querySelectorAll('section[id]');
       const navLinks = document.querySelectorAll('.nav-link[data-section]');
@@ -528,7 +523,6 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      /* ---------- Scroll reveal ---------- */
       const revealEls = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -547,7 +541,6 @@
         revealEls.forEach(el => el.classList.add('visible'));
       }
 
-      /* ---------- Mobile menu ---------- */
       const hamburger = document.getElementById('hamburger');
       const overlay = document.getElementById('navOverlay');
       const drawer = document.getElementById('mobileDrawer');
