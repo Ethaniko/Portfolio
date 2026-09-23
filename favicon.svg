@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#0B2340"/>
-  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#7FD4F0" stroke-width="4"/>
-  <text x="32" y="42" font-family="'JetBrains Mono', monospace" font-size="30" font-weight="700"
-        text-anchor="middle" fill="#EAF3FA">A</text>
-</svg>

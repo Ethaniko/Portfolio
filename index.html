@@ -51,7 +51,7 @@
   </script>
 
   <!-- Theme -->
-  <meta name="theme-color" id="themeColorMeta" content="#0B2340" />
+  <meta name="theme-color" id="themeColorMeta" content="#101110" />
 
   <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,24 +60,19 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ==================== NAVIGATION ==================== -->
   <header class="nav" id="navbar" role="banner">
     <div class="nav-inner">
-      <a href="#home" class="logo" aria-label="Ahmad Adeel — home">AHMAD ADEEL</a>
+      <a href="#home" class="logo" aria-label="Ahmad Adeel — home"><span class="logo-mark" aria-hidden="true"><img src="logo.png" width="36" height="36" alt="" /></span> AHMAD ADEEL</a>
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#home" class="nav-link active" data-section="home">Home</a>
@@ -133,22 +128,18 @@
   </aside>
 
   <!-- ==================== MAIN ==================== -->
-  <main>
+  <main id="main">
 
     <!-- -------- HERO -------- -->
     <section id="home" class="hero">
       <div class="container">
+        <div class="hero-topline"><div class="hero-badge"><span aria-hidden="true">+</span> Full-Stack Developer</div><span class="hero-edition">Portfolio / 2026</span></div>
+        <h1>Ahmad Adeel<span class="name-dot">.</span></h1>
         <div class="hero-grid">
           <div class="hero-content">
-            <div class="hero-badge reveal">
-              <span aria-hidden="true">+</span>
-              Full-Stack Developer
-            </div>
+            
 
-            <h1 class="reveal reveal-delay-1">
-              Ahmad Adeel
-              <span class="accent-text">builds full-stack web apps.</span>
-            </h1>
+            <h2 class="hero-heading">Builds <span>full-stack</span><br>web apps.</h2>
 
             <p class="hero-description reveal reveal-delay-2">
               17 years old, working as a full-stack developer — React on the
@@ -187,11 +178,11 @@
           </div>
 
           <!-- Title block — replaces the terminal card -->
-          <div class="reveal reveal-delay-2" style="animation-delay: 0.4s;">
-            <div class="title-block" aria-label="Drawing title block summarizing profile">
+          <div class="reveal reveal-delay-2" >
+            <div class="title-block" aria-label="Developer profile">
               <div class="title-block-head">
                 <span class="tb-crosshair" aria-hidden="true">+</span>
-                <span class="tb-heading">TITLE BLOCK</span>
+                <span class="tb-heading">DEVELOPER PROFILE</span>
                 <span class="tb-crosshair" aria-hidden="true">+</span>
               </div>
               <dl class="title-block-rows">
@@ -219,6 +210,7 @@
             </div>
           </div>
         </div>
+        <div class="hero-footer"><span>React · Node.js · Python · MySQL</span><a href="#about">More about me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
       </div>
     </section>
 
@@ -226,7 +218,7 @@
     <section id="about" aria-label="About me">
       <div class="container">
         <div class="section-header reveal">
-          <span class="sheet-tag" aria-hidden="true">[ ABOUT ]</span>
+          <span class="sheet-tag" aria-hidden="true">01 / ABOUT</span>
           <h2>About me</h2>
           <div class="section-line" aria-hidden="true"></div>
         </div>
@@ -251,7 +243,7 @@
           </div>
 
           <div class="reveal reveal-delay-2">
-            <div class="skills-grid">
+            <p class="skills-caption">TOOLS &amp; TECHNOLOGIES</p><div class="skills-grid">
               <span class="skill-tag">React.js</span>
               <span class="skill-tag">JavaScript (ES6+)</span>
               <span class="skill-tag">Python</span>
@@ -272,7 +264,7 @@
     <section id="experience" aria-label="Work experience">
       <div class="container">
         <div class="section-header reveal">
-          <span class="sheet-tag" aria-hidden="true">[ EXPERIENCE ]</span>
+          <span class="sheet-tag" aria-hidden="true">02 / EXPERIENCE</span>
           <h2>Experience</h2>
           <div class="section-line" aria-hidden="true"></div>
         </div>
@@ -339,7 +331,7 @@
     <section id="projects" aria-label="Projects">
       <div class="container">
         <div class="section-header reveal">
-          <span class="sheet-tag" aria-hidden="true">[ PROJECTS ]</span>
+          <span class="sheet-tag" aria-hidden="true">03 / PROJECTS</span>
           <h2>Projects</h2>
           <div class="section-line" aria-hidden="true"></div>
         </div>
@@ -348,11 +340,7 @@
 
           <article class="project-card reveal reveal-delay-1">
             <div class="project-card-header">
-              <div class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-                </svg>
-              </div>
+              <div class="project-icon" aria-hidden="true">/01</div>
               <div class="project-links">
                 <a href="https://centnodes.com" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit Centnodes">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -373,11 +361,7 @@
 
           <article class="project-card reveal reveal-delay-3">
             <div class="project-card-header">
-              <div class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-                </svg>
-              </div>
+              <div class="project-icon" aria-hidden="true">/02</div>
               <div class="project-links">
                 <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit Ferramentum">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -398,11 +382,7 @@
 
           <article class="project-card reveal reveal-delay-2">
             <div class="project-card-header">
-              <div class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-                </svg>
-              </div>
+              <div class="project-icon" aria-hidden="true">/03</div>
               <div class="project-links">
                 <a href="https://github.com/ethaniko/portfolio" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub repository">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -439,7 +419,7 @@
     <section id="contact" aria-label="Contact" class="contact-section">
       <div class="container contact-content">
         <div class="section-header centered reveal">
-          <span class="sheet-tag" aria-hidden="true">[ CONTACT ]</span>
+          <span class="sheet-tag" aria-hidden="true">04 / CONTACT</span>
           <h2>Get in touch</h2>
         </div>
 
@@ -472,117 +452,11 @@
 
   <footer role="contentinfo">
     <div class="container">
-      <p>&copy; 2026 Ahmad Adeel (Ethaniko) — Full-Stack Developer</p>
+      <p>&copy; 2026 Ahmad Adeel (Ethaniko) — Full-Stack Developer</p><a class="back-top" href="#home">Back to top ↑</a>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      'use strict';
-
-      const themeToggle = document.getElementById('themeToggle');
-      const html = document.documentElement;
-      const savedTheme = localStorage.getItem('theme');
-
-      if (savedTheme) {
-        html.className = savedTheme;
-      } else {
-        html.className = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-
-      document.body.className = html.className;
-
-      themeToggle.addEventListener('click', () => {
-        const isDark = html.className === 'dark';
-        const next = isDark ? 'light' : 'dark';
-        html.className = next;
-        document.body.className = next;
-        localStorage.setItem('theme', next);
-        document.getElementById('themeColorMeta').setAttribute('content', next === 'dark' ? '#0B2340' : '#F3EFE4');
-      });
-
-      const navbar = document.getElementById('navbar');
-      const sections = document.querySelectorAll('section[id]');
-      const navLinks = document.querySelectorAll('.nav-link[data-section]');
-      const SCROLL_OFFSET = 120;
-
-      function onScroll() {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-
-        let current = 'home';
-        sections.forEach(section => {
-          const top = section.getBoundingClientRect().top;
-          if (top <= SCROLL_OFFSET) current = section.id;
-        });
-
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.dataset.section === current);
-        });
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-        );
-        revealEls.forEach(el => observer.observe(el));
-      } else {
-        revealEls.forEach(el => el.classList.add('visible'));
-      }
-
-      const hamburger = document.getElementById('hamburger');
-      const overlay = document.getElementById('navOverlay');
-      const drawer = document.getElementById('mobileDrawer');
-      const drawerLinks = drawer.querySelectorAll('.nav-link');
-
-      function openMenu() {
-        hamburger.classList.add('active');
-        hamburger.setAttribute('aria-expanded', 'true');
-        overlay.classList.add('open');
-        drawer.classList.add('open');
-        drawer.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeMenu() {
-        hamburger.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-        overlay.classList.remove('open');
-        drawer.classList.remove('open');
-        drawer.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-
-      hamburger.addEventListener('click', () => {
-        hamburger.classList.contains('active') ? closeMenu() : openMenu();
-      });
-
-      overlay.addEventListener('click', closeMenu);
-      drawerLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-      let resizeTimer;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          if (window.innerWidth > 900 && drawer.classList.contains('open')) {
-            closeMenu();
-          }
-        }, 200);
-      });
-
-    })();
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>
