@@ -55,7 +55,12 @@
   const navLinks = [...document.querySelectorAll('[data-section]')];
   function updateNav() {
     let current = 'home';
-    sections.forEach(section => { if (section.getBoundingClientRect().top <= 150) current = section.id; });
+    const atBottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24;
+    if (atBottom && sections.length) {
+      current = sections[sections.length - 1].id;
+    } else {
+      sections.forEach(section => { if (section.getBoundingClientRect().top <= 150) current = section.id; });
+    }
     navLinks.forEach(a => {
       const active = a.dataset.section === current;
       a.classList.toggle('active', active);
