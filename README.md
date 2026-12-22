@@ -41,7 +41,7 @@ npx serve .
 
 ## Contact
 
-- Email: [ibtahmad7@gmail.com](mailto:ibtahmad7@gmail.com)
+- Email: [info@ahmadadeel.com](mailto:info@ahmadadeel.com)
 - GitHub: [@ethaniko](https://github.com/ethaniko)
 - Instagram: [@ahmadadeel_499](https://www.instagram.com/ahmadadeel_499/)
 - Discord: [Profile](https://discord.com/users/1060083684276961300)
