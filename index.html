@@ -6,8 +6,8 @@
 
   <title>Ahmad Adeel Dev | Full-Stack Developer Portfolio</title>
   <meta name="title" content="Ahmad Adeel Dev | Full-Stack Developer Portfolio" />
-  <meta name="description" content="Ahmad Adeel (Ahmad Adeel Dev), also known as Ethaniko, is a full-stack developer building web applications with React, Node.js, TypeScript, and Python. Explore his portfolio, projects, and experience." />
-  <meta name="keywords" content="Ahmad Adeel, Ahmad Adeel Dev, Ahmad Adeel developer, Ahmad Adeel portfolio, Ethaniko, full-stack developer, web developer, React developer, Node.js developer, TypeScript developer, Pakistan developer" />
+  <meta name="description" content="Ahmad Adeel (Ahmad Adeel Dev), also known as Ethaniko, is a full-stack developer building web applications with React, Node.js, JavaScript, and Python. Explore his portfolio, projects, and experience." />
+  <meta name="keywords" content="Ahmad Adeel, Ahmad Adeel Dev, Ahmad Adeel developer, Ahmad Adeel portfolio, Ethaniko, full-stack developer, web developer, React developer, Node.js developer, JavaScript developer, Pakistan developer" />
   <meta name="author" content="Ahmad Adeel" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ahmadadeel.com/" />
@@ -17,12 +17,12 @@
   <meta property="og:url" content="https://ahmadadeel.com/" />
   <meta property="og:site_name" content="Ahmad Adeel" />
   <meta property="og:title" content="Ahmad Adeel Dev | Full-Stack Developer Portfolio" />
-  <meta property="og:description" content="Explore the portfolio, projects, and experience of Ahmad Adeel (Ahmad Adeel Dev, also known as Ethaniko), a full-stack developer working with React, Node.js, TypeScript, and Python." />
+  <meta property="og:description" content="Explore the portfolio, projects, and experience of Ahmad Adeel (Ahmad Adeel Dev, also known as Ethaniko), a full-stack developer working with React, Node.js, JavaScript, and Python." />
   <meta property="og:image" content="https://ahmadadeel.com/og-image.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ahmad Adeel Dev | Full-Stack Developer Portfolio" />
-  <meta name="twitter:description" content="Explore the projects and experience of Ahmad Adeel (Ahmad Adeel Dev, also known as Ethaniko), a full-stack developer working with React, Node.js, TypeScript, and Python." />
+  <meta name="twitter:description" content="Explore the projects and experience of Ahmad Adeel (Ahmad Adeel Dev, also known as Ethaniko), a full-stack developer working with React, Node.js, JavaScript, and Python." />
   <meta name="twitter:image" content="https://ahmadadeel.com/og-image.png" />
 
   <script type="application/ld+json">
@@ -41,474 +41,570 @@
       "https://discord.com/users/1060083684276961300"
     ],
     "worksFor": [
+      { "@type": "Organization", "name": "UptimeMonitify", "url": "https://uptimemonitify.com" },
       { "@type": "Organization", "name": "Centnodes", "url": "https://centnodes.com" },
       { "@type": "Organization", "name": "Ferramentum", "url": "https://ferramentum.se" }
     ],
-    "knowsAbout": ["React", "JavaScript", "TypeScript", "Node.js", "Python", "MySQL", "REST APIs"]
+    "knowsAbout": ["React", "JavaScript", "Node.js", "Python", "MySQL", "REST APIs"]
   }
   </script>
 
-  <meta name="theme-color" id="themeColorMeta" content="#101110" />
+  <meta name="theme-color" id="themeColorMeta" content="#050506" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
 
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
-
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav" id="navbar" role="banner">
     <div class="nav-inner">
-      <a href="#home" class="logo" aria-label="Ahmad Adeel — home"><span class="logo-mark" aria-hidden="true"><img src="logo.png" width="32" height="32" alt="" /></span> Ahmad Adeel</a>
+      <a href="#home" class="brand" aria-label="Ahmad Adeel — home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/icons/logo.png" width="28" height="28" alt="" />
+        </span>
+        <span class="brand-name">Ahmad Adeel</span>
+      </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#home" class="nav-link active" data-section="home">Home</a>
         <a href="#about" class="nav-link" data-section="about">About</a>
-        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
 
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <div class="nav-drop" id="projectsDrop">
+          <button type="button" class="nav-link nav-drop-trigger" id="projectsTrigger" aria-expanded="false" aria-haspopup="true" aria-controls="projectsMenu">
+            <span>Projects</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <div class="nav-menu-panel" id="projectsMenu" role="menu" aria-label="Featured projects">
+            <a href="https://centnodes.com" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
+              <span class="menu-title">Centnodes <span class="menu-tag">Featured</span></span>
+              <span class="menu-desc">React.js platform UI backed by Laravel</span>
+            </a>
+            <a href="https://uptimemonitify.com" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
+              <span class="menu-title">UptimeMonitify</span>
+              <span class="menu-desc">HTTP, SSL &amp; cron monitoring SaaS</span>
+            </a>
+            <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
+              <span class="menu-title">Ferramentum Store</span>
+              <span class="menu-desc">Full-stack e-commerce with Express &amp; MySQL</span>
+            </a>
+            <a href="https://github.com/ethaniko/portfolio" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
+              <span class="menu-title">Portfolio Website</span>
+              <span class="menu-desc">View source code on GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="https://github.com/ethaniko" target="_blank" rel="noopener noreferrer" class="nav-ghost" aria-label="GitHub profile">GitHub</a>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
 
-        <div class="nav-status" aria-label="Availability: open to work">
-          <span class="nav-status-dot" aria-hidden="true"></span>
-          <span>Open to work</span>
-        </div>
-      </nav>
+        <a href="#contact" class="btn btn-nav">Get in touch</a>
 
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
 
   <aside class="mobile-drawer" id="mobileDrawer" role="dialog" aria-label="Navigation menu" aria-hidden="true">
-    <a href="#home" class="nav-link active" data-section="home">Home</a>
-    <a href="#about" class="nav-link" data-section="about">About</a>
-    <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-    <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-    <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-
-    <div class="nav-status" aria-label="Availability: open to work">
-      <span class="nav-status-dot" aria-hidden="true"></span>
-      <span>Open to work</span>
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="#home" class="drawer-link active" data-section="home">Home</a>
+      <a href="#about" class="drawer-link" data-section="about">About</a>
+      <a href="#projects" class="drawer-link" data-section="projects">Projects</a>
+      <a href="#experience" class="drawer-link" data-section="experience">Experience</a>
+      <a href="#contact" class="drawer-link" data-section="contact">Contact</a>
+    </nav>
+    <div class="drawer-foot">
+      <span class="drawer-status">
+        <span class="dot-live" aria-hidden="true"></span>
+        Open to work
+      </span>
+      <a href="mailto:ibtahmad7@gmail.com" class="drawer-mail">ibtahmad7@gmail.com</a>
     </div>
   </aside>
 
   <main id="main">
+    <section id="home" class="stage stage--hero" aria-label="Introduction">
+      <div class="stage-bg stage-bg--hero" aria-hidden="true"></div>
 
-    <section id="home" class="hero">
-      <div class="container">
-        <div class="hero-topline"><div class="hero-badge"><span aria-hidden="true">+</span> Full-Stack Developer</div><span class="hero-edition">Portfolio / 2026</span></div>
-        <h1>Ahmad Adeel<span class="name-dot">.</span></h1>
-        <div class="hero-grid">
-          <div class="hero-content">
-            <h2 class="hero-heading">Builds <span>full-stack</span><br>web apps</h2>
+      <div class="stage-inner hero-inner">
+        <div class=" enter">
+        </div>
+        <h1 class="hero-title enter">Full-stack developer building from schema to interface</h1>
 
-            <p class="hero-description">
-              17 years old, working as a full-stack developer — React on the
-              frontend, Node.js and Python on the backend. Known online as
-              <strong>Ethaniko</strong>.
-            </p>
+        <div class="hero-actions enter enter--d1">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="#contact" class="btn btn-quiet">Get in touch</a>
+        </div>
 
-            <div class="button-group">
-              <a href="#projects" class="btn btn-primary">
-                View work
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        <div class="console-window hero-window panel-window enter enter--d2" aria-label="Centnodes client panel overview">
+          <div class="console-chrome">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="console-url">my.centnodes.com / dashboard</div>
+            <div class="console-status">
+            </div>
+          </div>
+
+          <div class="panel-shell">
+            <aside class="panel-sidebar" aria-hidden="true">
+              <div class="panel-brand">
+                <img src="assets/logos/centnodes-logo.png" alt="Centnodes" class="panel-wordmark panel-wordmark--dark" />
+                <img src="assets/logos/centnodes-logo-light.png" alt="Centnodes" class="panel-wordmark panel-wordmark--light" />
+              </div>
+              <div class="panel-nav-item is-active">Dashboard</div>
+              <div class="panel-nav-item">VPS</div>
+              <div class="panel-nav-item">Web</div>
+              <div class="panel-nav-item">Game</div>
+              <div class="panel-nav-item">Billing</div>
+              <div class="panel-nav-item">API Keys</div>
+            </aside>
+
+            <div class="panel-main">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-subtitle">Client panel · React.js + Laravel</span>
+                  <strong>Overview</strong>
+                </div>
+                <span class="panel-badge">Hourly billing</span>
+              </div>
+
+              <div class="dash-kpis">
+                <div class="dash-kpi">
+                  <span class="kpi-label">Infrastructure</span>
+                  <span class="kpi-val">Linux VPS</span>
+                  <span class="kpi-sub">Fast deployment</span>
+                </div>
+                <div class="dash-kpi">
+                  <span class="kpi-label">Game servers</span>
+                  <span class="kpi-val">MC · SA-MP</span>
+                  <span class="kpi-sub">Managed hosting</span>
+                </div>
+                <div class="dash-kpi">
+                  <span class="kpi-label">Web hosting</span>
+                  <span class="kpi-val kpi-accent">Active</span>
+                  <span class="kpi-sub">Unified account</span>
+                </div>
+              </div>
+
+              <div class="dash-table panel-table">
+                <div class="dash-row dash-row-head">
+                  <span>Service</span>
+                  <span>Category</span>
+                  <span>Status</span>
+                </div>
+                <div class="dash-row">
+                  <span>Linux VPS Hosting</span>
+                  <span class="mono-cell">VPS</span>
+                  <span class="ok-cell">Available</span>
+                </div>
+                <div class="dash-row">
+                  <span>Minecraft &amp; SA-MP / open.mp</span>
+                  <span class="mono-cell">Game</span>
+                  <span class="ok-cell">Available</span>
+                </div>
+                <div class="dash-row">
+                  <span>Web Hosting &amp; Billing</span>
+                  <span class="mono-cell">Panel</span>
+                  <span class="ok-cell">Live</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="hero-note">
+      Ahmad Adeel (Ethaniko) · 17 · React · Node.js · JavaScript · Python · MySQL
+    </p>
+
+    <section id="about" class="stage stage--cool" aria-label="About me">
+      <div class="stage-bg stage-bg--cool" aria-hidden="true"></div>
+
+      <div class="stage-inner stage-center">
+        <div class="stage-heading" data-reveal>
+          <h2>Complete web applications, built end to end</h2>
+          <p>
+            I’m Ahmad Adeel, known online as Ethaniko — a 17-year-old full-stack developer. Alongside school, I founded UptimeMonitify, work as a Junior Developer at Centnodes, and lead development at Ferramentum.
+          </p>
+        </div>
+
+        <div class="console-window about-window" data-reveal data-delay="1">
+          <div class="console-chrome">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="console-url">stack / capabilities</div>
+            <div class="console-status"><span>13 skills</span></div>
+          </div>
+
+          <div class="cap-grid">
+            <div class="cap-col">
+              <h3>Frontend</h3>
+              <ul>
+                <li>React.js</li>
+                <li>JavaScript (ES6+)</li>
+                <li>HTML5 &amp; CSS3</li>
+                <li>UI/UX Design</li>
+              </ul>
+            </div>
+            <div class="cap-col">
+              <h3>Backend</h3>
+              <ul>
+                <li>Node.js</li>
+                <li>Python</li>
+                <li>Express.js</li>
+                <li>RESTful APIs</li>
+              </ul>
+            </div>
+            <div class="cap-col">
+              <h3>Data &amp; operations</h3>
+              <ul>
+                <li>MySQL / SQL</li>
+                <li>Schema architecture</li>
+                <li>Git &amp; GitHub</li>
+                <li>Server management</li>
+                <li>Docker</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="plain" aria-label="Developer profile code">
+      <div class="plain-inner plain-split">
+        <div class="console-window code-window" data-reveal>
+          <div class="console-chrome">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="console-url">developer.yaml</div>
+            <div class="console-status"><span>Ethaniko</span></div>
+          </div>
+          <pre class="code-block"><code><span class="c-com"># Ahmad Adeel — full-stack developer profile</span>
+<span class="c-key">name:</span> <span class="c-str">Ahmad Adeel</span>
+<span class="c-key">alias:</span> <span class="c-str">Ethaniko</span>
+<span class="c-key">age:</span> <span class="c-hi">17</span>
+<span class="c-key">availability:</span> <span class="c-hi">open_to_work</span>
+
+<span class="c-key">roles:</span>
+  - <span class="c-str">Founder &amp; Full-Stack @ UptimeMonitify</span>
+  - <span class="c-str">Junior Developer @ Centnodes</span>
+  - <span class="c-str">Lead Developer @ Ferramentum</span>
+  - <span class="c-str">Lead Developer @ Menoxia</span>
+
+<span class="c-key">focus:</span>
+  - <span class="c-str">databases</span>
+  - <span class="c-str">rest_apis</span>
+  - <span class="c-str">server_management</span></code></pre>
+        </div>
+
+        <div class="plain-copy" data-reveal data-delay="1">
+          <h2>Clean architecture, practical code</h2>
+          <p>
+            From database schema design and Express API endpoints to responsive React interfaces — built to stay readable and fast in production.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="stage stage--red" aria-label="Featured project Centnodes">
+      <div class="stage-bg stage-bg--red" aria-hidden="true"></div>
+
+      <div class="stage-inner">
+        <div class="stage-heading stage-heading--left" data-reveal>
+          <h2>Centnodes: responsive React platform UI</h2>
+          <p>
+            Featured work as Junior Developer at Centnodes — building reusable React.js components and responsive interfaces powered by a Laravel backend.
+          </p>
+          <a href="https://centnodes.com" target="_blank" rel="noopener noreferrer" class="btn btn-quiet stage-cta">
+            Visit centnodes.com
+          </a>
+        </div>
+
+        <div class="flow-chain" aria-label="Centnodes UI workflow">
+          <div class="flow-node">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+            </span>
+            <span class="flow-label">01 · Design</span>
+            <strong>UI system</strong>
+            <span class="flow-meta">Responsive layouts</span>
+          </div>
+          <span class="flow-line" aria-hidden="true"></span>
+          <div class="flow-node">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+            </span>
+            <span class="flow-label">02 · Build</span>
+            <strong>React components</strong>
+            <span class="flow-meta">Reusable &amp; modular</span>
+          </div>
+          <span class="flow-line" aria-hidden="true"></span>
+          <div class="flow-node">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </span>
+            <span class="flow-label">03 · Backend</span>
+            <strong>Laravel</strong>
+            <span class="flow-meta">API &amp; server logic</span>
+          </div>
+          <span class="flow-line" aria-hidden="true"></span>
+          <div class="flow-node flow-node--accent">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            </span>
+            <span class="flow-label">04 · Ship</span>
+            <strong>Production</strong>
+            <span class="flow-meta">Live version control</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="duo" aria-label="More featured projects">
+      <article class="stage stage--dusk duo-card" data-reveal>
+        <div class="stage-bg stage-bg--dusk" aria-hidden="true"></div>
+
+        <div class="duo-inner">
+          <div class="duo-text">
+            <h2>UptimeMonitify</h2>
+            <p>Full-stack uptime monitoring SaaS with HTTP, SSL &amp; cron checks, Discord/Telegram/Email alerts, Kelviq billing, and public status pages.</p>
+          </div>
+
+          <div class="console-window mini-window">
+            <div class="console-chrome">
+              <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="console-url">uptimemonitify.com</div>
+            </div>
+            <div class="mini-body">
+              <div class="mini-stat-row">
+                <div>
+                  <span class="mini-label">Role</span>
+                  <strong class="mini-gold">Founder</strong>
+                </div>
+                <div>
+                  <span class="mini-label">Stack</span>
+                  <strong class="mini-val">Node · MySQL</strong>
+                </div>
+              </div>
+              <a href="https://uptimemonitify.com" target="_blank" rel="noopener noreferrer" class="mini-link">
+                Open uptimemonitify.com
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
                 </svg>
               </a>
-              <a href="#contact" class="btn btn-secondary">Contact me</a>
-            </div>
-
-            <div class="social-row">
-              <a href="https://github.com/ethaniko" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub profile">
-                <i class="fa-brands fa-github" aria-hidden="true"></i>
-              </a>
-              <a href="http://discord.com/users/1060083684276961300" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Discord profile">
-                <i class="fa-brands fa-discord" aria-hidden="true"></i>
-              </a>
-              <a href="https://www.instagram.com/ahmadadeel_499/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram profile for Ahmad Adeel Dev">
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-              </a>
-              <a href="mailto:ibtahmad7@gmail.com" class="social-icon" aria-label="Send email">
-                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <div class="title-block" aria-label="Developer profile">
-              <div class="title-block-head">
-                <span class="tb-crosshair" aria-hidden="true">+</span>
-                <span class="tb-heading">Developer profile</span>
-                <span class="tb-crosshair" aria-hidden="true">+</span>
-              </div>
-              <dl class="title-block-rows">
-                <div class="tb-row">
-                  <dt>Title</dt>
-                  <dd>Ahmad Adeel — Full-Stack Developer</dd>
-                </div>
-                <div class="tb-row">
-                  <dt>Alias</dt>
-                  <dd>Ethaniko</dd>
-                </div>
-                <div class="tb-row">
-                  <dt>Stack</dt>
-                  <dd>React · Node.js · Python · MySQL</dd>
-                </div>
-                <div class="tb-row">
-                  <dt>Status</dt>
-                  <dd>Open to work</dd>
-                </div>
-                <div class="tb-row">
-                  <dt>Rev.</dt>
-                  <dd>2026.09</dd>
-                </div>
-              </dl>
             </div>
           </div>
         </div>
-        <div class="hero-footer"><span>React · Node.js · Python · MySQL</span><a href="#about">More about me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-      </div>
+      </article>
+
+      <article class="stage stage--night duo-card" data-reveal data-delay="1">
+        <div class="stage-bg stage-bg--night" aria-hidden="true"></div>
+
+        <div class="duo-inner">
+          <div class="duo-text">
+            <h2>Ferramentum Store</h2>
+            <p>Full-stack e-commerce platform with a React frontend, Express API, and MySQL database for digital products.</p>
+          </div>
+
+          <div class="console-window mini-window">
+            <div class="console-chrome">
+              <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="console-url">ferramentum.se</div>
+            </div>
+            <div class="mini-body">
+              <div class="diff-line diff-add">+ React storefront · JavaScript</div>
+              <div class="diff-line diff-add">+ Express.js REST API endpoints</div>
+              <div class="diff-line">+ MySQL schema &amp; deployment</div>
+              <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer" class="mini-link">
+                Open ferramentum.se
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <section id="about" aria-label="About me">
-      <div class="container">
-        <div class="section-header">
-          <span class="sheet-tag" aria-hidden="true">01 / About</span>
-          <h2>About me</h2>
-          <div class="section-line" aria-hidden="true"></div>
-        </div>
+    <section id="experience" class="stage stage--warm" aria-label="Work experience">
+      <div class="stage-bg stage-bg--warm" aria-hidden="true"></div>
 
-        <div class="about-grid">
-          <div class="about-text">
-            <p>
-              I'm <span class="highlight">Ahmad Adeel</span>, known online as
-              Ethaniko — a 17-year-old full-stack developer. I build complete
-              web applications: frontend interfaces, backend logic, and the
-              database schema underneath them.
-            </p>
-            <p>
-              Right now I'm a <span class="highlight">Junior Developer at Centnodes</span>
-              and <span class="highlight">Lead Developer at Ferramentum</span>, where
-              I design UI components and write backend logic.
-            </p>
-            <p>
-              I balance school with real production work, and I'm continually
-              going deeper into databases, REST APIs, and server management.
-            </p>
+      <div class="stage-inner stage-split">
+        <div class="console-window exp-window" data-reveal>
+          <div class="console-chrome">
+            <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="console-url">experience / active</div>
+            <div class="console-status"><span>4 roles</span></div>
           </div>
 
-          <div>
-            <p class="skills-caption">Tools &amp; technologies</p><div class="skills-grid">
-              <span class="skill-tag">React.js</span>
-              <span class="skill-tag">JavaScript (ES6+)</span>
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">HTML5 &amp; CSS3</span>
-              <span class="skill-tag">UI/UX Design</span>
-              <span class="skill-tag">Git &amp; GitHub</span>
-              <span class="skill-tag">RESTful APIs</span>
-              <span class="skill-tag">MySQL / SQL</span>
-              <span class="skill-tag">TypeScript</span>
-            </div>
+          <div class="exp-rows">
+            <article class="exp-row">
+              <div class="exp-head">
+                <div class="exp-logo">
+                  <img src="assets/logos/centnodes-icon.png" alt="Centnodes logo" width="24" height="24" />
+                </div>
+                <div class="exp-info">
+                  <h3>Junior Developer · <a href="https://centnodes.com" target="_blank" rel="noopener noreferrer">Centnodes</a></h3>
+                  <span class="exp-date">Present</span>
+                </div>
+              </div>
+              <ul class="exp-list">
+                <li>Built reusable frontend components in React</li>
+                <li>Designed and implemented responsive UI for the platform ecosystem</li>
+                <li>Collaborated in a live production environment with version control</li>
+              </ul>
+            </article>
+
+            <article class="exp-row">
+              <div class="exp-head">
+                <div class="exp-logo">
+                  <img src="assets/logos/uptimemonitify-logo.png" alt="UptimeMonitify logo" width="24" height="24" />
+                </div>
+                <div class="exp-info">
+                  <h3>Founder &amp; Full-Stack Developer · <a href="https://uptimemonitify.com" target="_blank" rel="noopener noreferrer">UptimeMonitify</a></h3>
+                  <span class="exp-date">Present</span>
+                </div>
+              </div>
+              <ul class="exp-list">
+                <li>Built distributed HTTP, SSL, and cron/heartbeat monitoring wings with Node.js and MySQL</li>
+                <li>Developed the React control panel, public status pages, and Kelviq subscription billing</li>
+                <li>Implemented real-time Discord, Telegram, and Email incident alerting</li>
+              </ul>
+            </article>
+
+            <article class="exp-row">
+              <div class="exp-head">
+                <div class="exp-logo">
+                  <img src="assets/logos/ferramentum-logo.png" alt="Ferramentum logo" width="24" height="24" />
+                </div>
+                <div class="exp-info">
+                  <h3>Lead Developer · <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer">Ferramentum</a></h3>
+                  <span class="exp-date">Present</span>
+                </div>
+              </div>
+              <ul class="exp-list">
+                <li>Full-stack leadership: React frontend and RESTful API backend for e-commerce</li>
+                <li>Architected database schema and Express.js API endpoints</li>
+                <li>Managed technical decisions on stack, performance, and security</li>
+              </ul>
+            </article>
+
+            <article class="exp-row">
+              <div class="exp-head">
+                <div class="exp-logo">
+                  <img src="assets/logos/menoxia-logo.png" alt="Menoxia Minecraft Server logo" width="24" height="24" />
+                </div>
+                <div class="exp-info">
+                  <h3>Lead Developer · Menoxia Minecraft Server</h3>
+                  <span class="exp-date">Present</span>
+                </div>
+              </div>
+              <ul class="exp-list">
+                <li>Handled plugin integration and server optimization</li>
+                <li>Coordinated community-driven features and gameplay systems</li>
+              </ul>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="experience" aria-label="Work experience">
-      <div class="container">
-        <div class="section-header">
-          <span class="sheet-tag" aria-hidden="true">02 / Experience</span>
-          <h2>Experience</h2>
-          <div class="section-line" aria-hidden="true"></div>
-        </div>
-
-        <div class="experience-list">
-          <article class="exp-card">
-            <div class="exp-header">
-              <div class="exp-head-row">
-                <div class="exp-logo">
-                  <img src="uptimemonitify-logo.png" alt="UptimeMonitify logo" width="32" height="32" />
-                </div>
-                <div>
-                  <h3>
-                    Founder &amp; Full-Stack Developer @
-                    <a href="https://uptimemonitify.com" target="_blank" rel="noopener noreferrer" class="exp-company">UptimeMonitify</a>
-                  </h3>
-                  <span class="exp-date">Present</span>
-                </div>
-              </div>
-            </div>
-            <ul class="exp-duties">
-              <li>Built distributed HTTP, SSL, and cron/heartbeat monitoring wings with Node.js and MySQL</li>
-              <li>Developed the React control panel, public status pages, and Kelviq subscription billing</li>
-              <li>Implemented real-time Discord, Telegram, and Email incident alerting</li>
-            </ul>
-            <div class="exp-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Active</span>
-            </div>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-header">
-              <div class="exp-head-row">
-                <div class="exp-logo">
-                  <img src="centnodes-icon.png" alt="Centnodes logo" width="32" height="32" />
-                </div>
-                <div>
-                  <h3>
-                    Junior Developer @
-                    <a href="https://centnodes.com" target="_blank" rel="noopener noreferrer" class="exp-company">Centnodes</a>
-                  </h3>
-                  <span class="exp-date">Present</span>
-                </div>
-              </div>
-            </div>
-            <ul class="exp-duties">
-              <li>Frontend Contributions: frontend components (React)</li>
-              <li>Designed and implemented responsive UI for the platform ecosystem</li>
-              <li>Collaborated in a live production environment with version control</li>
-            </ul>
-            <div class="exp-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Active</span>
-            </div>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-header">
-              <div class="exp-head-row">
-                <div class="exp-logo">
-                  <img src="ferramentum-logo.png" alt="Ferramentum logo" width="32" height="32" />
-                </div>
-                <div>
-                  <h3>
-                    Lead Developer @
-                    <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer" class="exp-company">Ferramentum</a>
-                  </h3>
-                  <span class="exp-date">Present</span>
-                </div>
-              </div>
-            </div>
-            <ul class="exp-duties">
-              <li>Full-stack leadership: React frontend + RESTful API backend for e-commerce</li>
-              <li>Architected database schema and Express.js API endpoints</li>
-              <li>Made technical decisions on stack, performance, and security</li>
-              <li>Managed full project lifecycle from concept to deployment</li>
-            </ul>
-            <div class="exp-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Active</span>
-            </div>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-header">
-              <div class="exp-head-row">
-                <div class="exp-logo">
-                  <img src="menoxia-logo.png" alt="Menoxia Minecraft Server logo" width="32" height="32" />
-                </div>
-                <div>
-                  <h3>Lead Developer @ Menoxia Minecraft Server</h3>
-                  <span class="exp-date">Present</span>
-                </div>
-              </div>
-            </div>
-            <ul class="exp-duties">
-              <li>Handled plugin integration and server optimization</li>
-              <li>Coordinated community-driven features and gameplay systems</li>
-            </ul>
-            <div class="exp-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Active</span>
-            </div>
-          </article>
+        <div class="stage-heading stage-heading--side" data-reveal data-delay="1">
+          <h2>Shipping real production work</h2>
+          <p>
+            Balancing school with active roles across SaaS monitoring, platform UI, e-commerce, and multiplayer server systems.
+          </p>
         </div>
       </div>
     </section>
 
-    <section id="projects" aria-label="Projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="sheet-tag" aria-hidden="true">03 / Projects</span>
-          <h2>Projects</h2>
-          <div class="section-line" aria-hidden="true"></div>
+    <section class="plain statement-band" aria-label="Portfolio website and GitHub">
+      <div class="plain-inner statement-inner" data-reveal>
+        <h2>Also built: Portfolio Website</h2>
+        <p>This site — dark/light mode, responsive layout, and structured data for search.</p>
+        <div class="statement-links">
+          <a href="https://github.com/ethaniko/portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">View source</a>
+          <a href="https://github.com/ethaniko" target="_blank" rel="noopener noreferrer" class="text-action">More on GitHub</a>
         </div>
+      </div>
+    </section>
 
-        <div class="projects-grid">
+    <section id="contact" class="stage ending" aria-label="Contact">
+      <div class="stage-bg stage-bg--ending" aria-hidden="true"></div>
 
-          <article class="project-card">
-            <div class="project-card-header">
-              <div class="project-icon" aria-hidden="true">/01</div>
-              <div class="project-links">
-                <a href="https://uptimemonitify.com" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit UptimeMonitify">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="featured-tag">Featured</div>
-            <h3>UptimeMonitify</h3>
-            <p>Full-stack uptime monitoring SaaS with HTTP, SSL &amp; cron checks, Discord/Email alerts, and custom status pages.</p>
-            <div class="project-tech">
-              <span>React</span>
-              <span>Node.js</span>
-              <span>MySQL</span>
-              <span>Kelviq</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-header">
-              <div class="project-icon" aria-hidden="true">/02</div>
-              <div class="project-links">
-                <a href="https://centnodes.com" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit Centnodes">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="featured-tag">Featured</div>
-            <h3>Centnodes</h3>
-            <p>UI development for the Centnodes platform using React and modern design principles.</p>
-            <div class="project-tech">
-              <span>React</span>
-              <span>UI Design</span>
-              <span>TypeScript</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-header">
-              <div class="project-icon" aria-hidden="true">/03</div>
-              <div class="project-links">
-                <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit Ferramentum">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="featured-tag">Featured</div>
-            <h3>Ferramentum Store</h3>
-            <p>Full-stack e-commerce platform: React frontend, Express backend, database management for digital products.</p>
-            <div class="project-tech">
-              <span>React</span>
-              <span>Express</span>
-              <span>TypeScript</span>
-              <span>MySQL</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-header">
-              <div class="project-icon" aria-hidden="true">/04</div>
-              <div class="project-links">
-                <a href="https://github.com/ethaniko/portfolio" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub repository">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                  </svg>
-                </a>
-                <a href="https://ahmadadeel.com" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit portfolio">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-tag">Personal</div>
-            <h3>Portfolio Website</h3>
-            <p>This site — full-stack portfolio with dark/light mode, responsive layout, and structured data for search.</p>
-            <div class="project-tech">
-              <span>HTML/CSS</span>
-              <span>JavaScript</span>
-            </div>
-          </article>
+      <div class="ending-call" data-reveal>
+        <h2>Have a project in mind?</h2>
+        <p>Frontend, backend, or a full-stack application — open to collaboration and challenging opportunities.</p>
+        <div class="ending-actions">
+          <a href="mailto:ibtahmad7@gmail.com" class="btn btn-primary btn-lg">Send email</a>
+          <button type="button" class="btn btn-quiet btn-lg copy-btn" id="copyEmail" data-email="ibtahmad7@gmail.com">
+            <span class="copy-label">Copy email</span>
+          </button>
         </div>
+      </div>
 
-        <div class="more-projects">
-          <a href="https://github.com/ethaniko" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            More on GitHub
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
+      <footer class="ending-card" role="contentinfo">
+        <div class="footer-top">
+          <a href="#home" class="brand" aria-label="Ahmad Adeel — back to top">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/icons/logo.png" width="22" height="22" alt="" />
+            </span>
+            <span class="brand-name">Ahmad Adeel</span>
           </a>
+
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="https://github.com/ethaniko" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://discord.com/users/1060083684276961300" target="_blank" rel="noopener noreferrer">Discord</a>
+            <a href="https://www.instagram.com/ahmadadeel_499/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile for Ahmad Adeel Dev">Instagram</a>
+          </nav>
         </div>
-      </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Ahmad Adeel (Ethaniko) — Full-Stack Developer</p>
+          <div class="footer-meta">
+            <a href="mailto:ibtahmad7@gmail.com">ibtahmad7@gmail.com</a>
+            <a href="#home">Back to top</a>
+          </div>
+        </div>
+      </footer>
     </section>
-
-    <section id="contact" aria-label="Contact" class="contact-section">
-      <div class="container contact-content">
-        <div class="section-header centered">
-          <span class="sheet-tag" aria-hidden="true">04 / Contact</span>
-          <h2>Get in touch</h2>
-        </div>
-
-        <h3 class="contact-title">Have a project in mind?</h3>
-        <p class="contact-text">
-          Whether it's frontend, backend, or a full-stack application —
-          I'm open to collaboration and challenging opportunities.
-        </p>
-
-        <div class="contact-cta">
-          <a href="mailto:ibtahmad7@gmail.com" class="btn btn-primary">
-            Send message
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-        </div>
-
-        <div class="contact-socials">
-          <a href="https://github.com/ethaniko" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-          <a href="http://discord.com/users/1060083684276961300" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord" aria-hidden="true"></i> Discord</a>
-          <a href="https://www.instagram.com/ahmadadeel_499/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile for Ahmad Adeel Dev"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
-          <a href="mailto:ibtahmad7@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email</a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <footer role="contentinfo">
-    <div class="container">
-      <p>&copy; 2026 Ahmad Adeel (Ethaniko) — Full-Stack Developer</p><a class="back-top" href="#home">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-
+  <script src="js/script.js"></script>
 </body>
 </html>
