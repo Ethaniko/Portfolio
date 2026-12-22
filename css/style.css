@@ -1371,6 +1371,10 @@ html.light .nav-inner {
   margin: 0 auto 32px;
   max-width: 460px;
   font-size: 16px;
+  color: rgba(243, 243, 244, 0.88);
+}
+
+html.light .ending-call p {
   color: var(--body);
 }
 
@@ -1379,6 +1383,30 @@ html.light .nav-inner {
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.ending-actions .btn-quiet {
+  background: rgba(10, 10, 12, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f3f3f4;
+}
+
+.ending-actions .btn-quiet:hover {
+  background: rgba(10, 10, 12, 0.86);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+html.light .ending-actions .btn-quiet {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(15, 17, 21, 0.18);
+  color: var(--text);
+}
+
+html.light .ending-actions .btn-quiet:hover {
+  background: #ffffff;
+  border-color: rgba(15, 17, 21, 0.3);
 }
 
 .copy-btn.is-copied {
