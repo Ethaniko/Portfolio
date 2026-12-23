@@ -45,26 +45,9 @@
 
       <h2>Requirements</h2>
       <ul>
-        <li><strong>CLI server</strong>: Node.js <code>&gt;= 24.0.0</code> (Linux recommended for full POSIX process-group and crontab support).</li>
+        <li><strong>CLI server</strong>: Linux (Debian/Ubuntu recommended). <code>install.sh</code> automatically installs <strong>Node.js 24</strong> and <code>git</code> if missing or older than v24.</li>
         <li><strong>Panel server</strong>: Docker &amp; Docker Compose v2.</li>
       </ul>
-
-      <div class="callout">
-        <strong>Fix "Node.js &gt;= 24 is required (found v20...)" error:</strong> If you use <code>nvm</code>, load it first and avoid <code>sudo</code> (which resets <code>PATH</code> back to system Node).
-      </div>
-      <div class="code-block"><pre># Install Node 24 with nvm (if not installed)
-curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] &amp;&amp; . "$NVM_DIR/nvm.sh"
-nvm install 24
-nvm alias default 24
-
-# Run installer as current user (no sudo when using nvm)
-curl -fsSL https://raw.githubusercontent.com/Ethaniko/monitify/main/install.sh | sh</pre></div>
-      <p>Or install Node 24 system-wide on Ubuntu/Debian via NodeSource:</p>
-      <div class="code-block"><pre>curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
-sudo apt-get install -y nodejs
-node -v</pre></div>
 
       <h2>1. Deploy the Panel &amp; Postgres</h2>
 
