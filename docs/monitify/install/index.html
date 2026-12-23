@@ -109,11 +109,15 @@ monitify.yourdomain.com {
 }</pre></div>
 
       <h2>2. Install the CLI</h2>
-      <h3>Option A: Install via npm</h3>
+      <h3>Option A: One-line installer (recommended)</h3>
+      <div class="code-block"><pre>curl -fsSL https://raw.githubusercontent.com/Ethaniko/monitify/main/install.sh | sudo sh
+monitify help</pre></div>
+
+      <h3>Option B: Install via npm</h3>
       <div class="code-block"><pre>npm install -g monitify
 monitify help</pre></div>
 
-      <h3>Option B: Install from source</h3>
+      <h3>Option C: Install from source</h3>
       <div class="code-block"><pre>git clone https://github.com/Ethaniko/monitify.git
 cd monitify/cli
 chmod +x bin/monitify.js
