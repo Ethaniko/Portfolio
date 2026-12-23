@@ -94,6 +94,10 @@
               <span class="menu-title">UptimeMonitify</span>
               <span class="menu-desc">HTTP, SSL &amp; cron monitoring SaaS</span>
             </a>
+            <a href="docs/monitify/" class="menu-item" role="menuitem">
+              <span class="menu-title">Monitify <span class="menu-tag">New</span></span>
+              <span class="menu-desc">Cron job run recorder CLI &amp; Docker panel</span>
+            </a>
             <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
               <span class="menu-title">Ferramentum Store</span>
               <span class="menu-desc">Full-stack e-commerce with Express &amp; MySQL</span>
@@ -106,6 +110,7 @@
         </div>
 
         <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="docs/" class="nav-link">Docs</a>
         <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </nav>
 
@@ -139,6 +144,7 @@
       <a href="#home" class="drawer-link active" data-section="home">Home</a>
       <a href="#about" class="drawer-link" data-section="about">About</a>
       <a href="#projects" class="drawer-link" data-section="projects">Projects</a>
+      <a href="docs/" class="drawer-link">Docs</a>
       <a href="#experience" class="drawer-link" data-section="experience">Experience</a>
       <a href="#contact" class="drawer-link" data-section="contact">Contact</a>
     </nav>
@@ -458,6 +464,44 @@
           </div>
         </div>
       </article>
+    </section>
+
+    <section class="stage stage--cool" aria-label="Open source project Monitify">
+      <div class="stage-bg stage-bg--cool" aria-hidden="true"></div>
+
+      <div class="stage-inner stage-split">
+        <div class="stage-copy" data-reveal>
+          <h2>Monitify</h2>
+          <p>
+            Cron job run recorder and self-hosted PostgreSQL panel. A zero-dependency Node.js 24 CLI wraps scheduled jobs, captures exit codes, duration, and output with secret redaction, and ships recordings via Docker Compose.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="docs/monitify/" class="btn btn-primary">Read docs</a>
+            <a href="https://github.com/Ethaniko/monitify" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">
+              View on GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="console-window mini-window" data-reveal data-delay="1">
+          <div class="console-chrome">
+            <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="console-url">vps-01 / monitify history</div>
+          </div>
+          <div class="mini-body">
+            <div class="diff-line diff-add">$ monitify run --job backup-db -- ./backup.sh</div>
+            <div class="diff-line diff-add">+ OK      backup-db     21ms   pg_dump complete: 42.1 MB</div>
+            <div class="diff-line">+ FAILED  sync-media    21ms   No space left on device</div>
+            <div class="diff-line">+ TIMEOUT cleanup-tmp   1.02s  exit 124</div>
+            <a href="docs/monitify/install/" class="mini-link">
+              Installation guide
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="experience" class="stage stage--warm" aria-label="Work experience">

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLI Commands — Monitify Docs | Ahmad Adeel</title>
+  <meta name="description" content="Complete CLI command reference for Monitify: run, history, connect, import, restore, flush, status, doctor, and help." />
+  <link rel="canonical" href="https://ahmadadeel.com/docs/monitify/commands/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../../docs.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../../" class="brand">
+        <img src="../../../assets/icons/logo.png" alt="" />
+        <span>Ahmad Adeel</span>
+        <span class="brand-sep">/</span>
+        <span>Monitify Docs</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="https://github.com/Ethaniko/monitify" target="_blank" rel="noopener noreferrer" class="topbar-link">GitHub</a>
+        <a href="../../../" class="topbar-link">Portfolio</a>
+        <button type="button" class="theme-btn" id="themeToggle">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="nav-label">Monitify</div>
+      <a href="../">Overview</a>
+      <a href="../install/">Installation Guide</a>
+      <a href="./" class="active">CLI Commands</a>
+      <a href="../api/">API &amp; Storage</a>
+    </aside>
+
+    <main class="content">
+      <div class="kicker">CLI Reference</div>
+      <h1>CLI Commands</h1>
+      <p class="lead">Every command supported by the Node.js 24+ <code>monitify</code> agent.</p>
+
+      <h2>Command summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>monitify run</code></td><td>Wrap a command, record exit code, duration, and output, and ship the result</td></tr>
+            <tr><td><code>monitify history</code></td><td>Inspect recent runs stored locally on the machine</td></tr>
+            <tr><td><code>monitify connect</code></td><td>Save panel URL and API token to <code>~/.monitify/config.json</code></td></tr>
+            <tr><td><code>monitify import</code></td><td>Back up and wrap existing crontab jobs safely</td></tr>
+            <tr><td><code>monitify restore</code></td><td>Show line diff and restore a backed-up crontab</td></tr>
+            <tr><td><code>monitify flush</code></td><td>Manually drain queued offline runs to the panel</td></tr>
+            <tr><td><code>monitify status</code></td><td>Show state dir, panel URL, history count/size, queue depth, backups</td></tr>
+            <tr><td><code>monitify doctor</code></td><td>Check Node version, <code>0700</code>/<code>0600</code> permissions, and <code>crontab</code></td></tr>
+            <tr><td><code>monitify help [cmd]</code></td><td>Show general or command-specific usage</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><code>monitify run</code></h2>
+      <div class="code-block"><pre>monitify run --job backup-db -- ./backup.sh --full
+monitify run --job dump --shell --timeout 10m -- "pg_dump app | gzip &gt; app.sql.gz"</pre></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>-j, --job &lt;name&gt;</code></td><td>required</td><td>Stable job identifier</td></tr>
+            <tr><td><code>--shell</code></td><td><code>false</code></td><td>Run via <code>$SHELL</code> (fallback <code>/bin/sh</code>)</td></tr>
+            <tr><td><code>--timeout &lt;dur&gt;</code></td><td>none</td><td>Kill entire process group after duration (<code>ms</code>, <code>s</code>, <code>m</code>, <code>h</code>, <code>d</code>); exits <code>124</code></td></tr>
+            <tr><td><code>--drain-ms &lt;ms&gt;</code></td><td><code>250</code></td><td>Grace wait after exit before closing lingering pipes</td></tr>
+            <tr><td><code>--max-output &lt;bytes&gt;</code></td><td><code>65536</code></td><td>Cap per stream (keeps 25% head + 75% tail)</td></tr>
+            <tr><td><code>--no-overlap</code></td><td><code>false</code></td><td>Skip if a previous instance of this job is still running</td></tr>
+            <tr><td><code>--no-redact</code></td><td><code>false</code></td><td>Disable automatic secret redaction in captured output</td></tr>
+            <tr><td><code>--no-queue</code></td><td><code>false</code></td><td>Do not spool failed remote sends to disk</td></tr>
+            <tr><td><code>--cwd &lt;dir&gt;</code></td><td>current dir</td><td>Override working directory</td></tr>
+            <tr><td><code>--quiet / --verbose</code></td><td>default warn</td><td>Control <code>[monitify]</code> stderr messages</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><code>monitify import</code> &amp; <code>restore</code></h2>
+      <p><code>import</code> leaves blank lines, comments, standalone env lines (<code>SHELL=/bin/bash</code>, <code>MAILTO=...</code>), and already-wrapped lines untouched. It writes both full paths (<code>node</code> and <code>monitify.js</code>) into each wrapped entry, keeps <code>\%</code> inside quotes, and appends unescaped <code>%...</code> stdin syntax outside quotes.</p>
+      <div class="code-block"><pre>monitify import --dry-run
+monitify import
+monitify restore --list
+monitify restore --dry-run
+monitify restore --yes</pre></div>
+
+      <h2><code>monitify history</code></h2>
+      <div class="code-block"><pre>monitify history
+monitify history --job backup-db --limit 10
+monitify history --json</pre></div>
+
+      <h2><code>monitify connect</code> &amp; <code>flush</code></h2>
+      <div class="code-block"><pre>monitify connect --url https://monitify.yourdomain.com --token mk_your_key_here
+monitify flush</pre></div>
+      <p>Failed deliveries are queued automatically and retried on the next successful <code>monitify run</code>. Use <code>flush</code> to drain them immediately.</p>
+
+      <div class="page-nav">
+        <a href="../install/">← Installation Guide</a>
+        <a href="../api/">API &amp; Storage →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Built by <a href="../../../">Ahmad Adeel</a></span>
+    <span>MIT License · github.com/Ethaniko/monitify</span>
+  </footer>
+
+  <script src="../../docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API &amp; Storage — Monitify Docs | Ahmad Adeel</title>
+  <meta name="description" content="Monitify ingestion API contract, RunRecord JSON schema, local files, permissions, and panel environment variables." />
+  <link rel="canonical" href="https://ahmadadeel.com/docs/monitify/api/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../../docs.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../../" class="brand">
+        <img src="../../../assets/icons/logo.png" alt="" />
+        <span>Ahmad Adeel</span>
+        <span class="brand-sep">/</span>
+        <span>Monitify Docs</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="https://github.com/Ethaniko/monitify" target="_blank" rel="noopener noreferrer" class="topbar-link">GitHub</a>
+        <a href="../../../" class="topbar-link">Portfolio</a>
+        <button type="button" class="theme-btn" id="themeToggle">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="nav-label">Monitify</div>
+      <a href="../">Overview</a>
+      <a href="../install/">Installation Guide</a>
+      <a href="../commands/">CLI Commands</a>
+      <a href="./" class="active">API &amp; Storage</a>
+    </aside>
+
+    <main class="content">
+      <div class="kicker">API &amp; Storage</div>
+      <h1>API &amp; Storage</h1>
+      <p class="lead">Ingestion endpoint contract, deduplication guarantees, local state files, and panel configuration.</p>
+
+      <h2>Ingest endpoint</h2>
+      <p>The CLI sends every completed run to:</p>
+      <div class="code-block"><pre>POST /api/v1/runs
+Authorization: Bearer mk_your_api_key
+Content-Type: application/json</pre></div>
+      <p>The panel stores runs in PostgreSQL with a <code>UNIQUE (run_id)</code> constraint (<code>ON CONFLICT (run_id) DO NOTHING</code>), so retries and offline queue flushes are completely idempotent.</p>
+
+      <h2>RunRecord schema</h2>
+      <div class="code-block"><pre>{
+  "schemaVersion": 1,
+  "runId": "550e8400-e29b-41d4-a716-446655440000",
+  "job": "backup-db",
+  "command": ["./backup.sh", "--full"],
+  "shell": false,
+  "status": "failed",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "startedAt": "2026-12-23T02:00:00.123Z",
+  "finishedAt": "2026-12-23T02:00:14.567Z",
+  "durationMs": 14444,
+  "stdout": "Starting pg_dump...\n",
+  "stdoutTruncated": false,
+  "stderr": "pg_dump: error: No space left on device\n",
+  "stderrTruncated": false,
+  "host": {
+    "hostname": "vps-01",
+    "platform": "linux",
+    "pid": 48219
+  },
+  "cwd": "/opt/backups",
+  "cliVersion": "0.1.0"
+}</pre></div>
+
+      <h2>Local CLI files &amp; permissions</h2>
+      <p>Default state root is <code>~/.monitify/</code> (override with <code>MONITIFY_HOME</code>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Path</th><th>Mode</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>~/.monitify/</code></td><td><code>0700</code></td><td>State directory</td></tr>
+            <tr><td><code>~/.monitify/config.json</code></td><td><code>0600</code></td><td>Saved panel URL and API token</td></tr>
+            <tr><td><code>~/.monitify/runs.jsonl</code></td><td><code>0600</code></td><td>Local run history (file-locked, capped at 1000 lines / 5 MB)</td></tr>
+            <tr><td><code>~/.monitify/queue/</code></td><td><code>0700</code></td><td>Offline retry queue (<code>0600</code> files, max 500 items)</td></tr>
+            <tr><td><code>~/.monitify/backups/</code></td><td><code>0700</code></td><td>Timestamped crontab backups (<code>0600</code> files)</td></tr>
+            <tr><td><code>~/.monitify/locks/</code></td><td><code>0700</code></td><td>Per-job lockfiles for <code>--no-overlap</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Panel environment variables</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>DATABASE_URL</code></td><td>postgres://...</td><td>PostgreSQL connection string</td></tr>
+            <tr><td><code>PORT</code></td><td><code>3000</code></td><td>HTTP listen port</td></tr>
+            <tr><td><code>TRUST_PROXY</code></td><td><code>false</code></td><td>Set <code>true</code> behind Caddy/Nginx</td></tr>
+            <tr><td><code>COOKIE_SECURE</code></td><td><code>false</code></td><td>Set <code>true</code> when served over HTTPS</td></tr>
+            <tr><td><code>ADMIN_EMAIL</code></td><td>empty</td><td>Optional initial admin email</td></tr>
+            <tr><td><code>ADMIN_PASSWORD</code></td><td>empty</td><td>Optional initial admin password</td></tr>
+            <tr><td><code>RETENTION_DAYS</code></td><td><code>30</code></td><td>Default history retention period</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-nav">
+        <a href="../commands/">← CLI Commands</a>
+        <a href="../">Back to Overview</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Built by <a href="../../../">Ahmad Adeel</a></span>
+    <span>MIT License · github.com/Ethaniko/monitify</span>
+  </footer>
+
+  <script src="../../docs.js"></script>
+</body>
+</html>

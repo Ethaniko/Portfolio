@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation Guide — Monitify Docs | Ahmad Adeel</title>
+  <meta name="description" content="Complete installation guide for Monitify CLI and self-hosted Docker Compose panel with PostgreSQL and custom domain setup." />
+  <link rel="canonical" href="https://ahmadadeel.com/docs/monitify/install/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../../docs.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../../" class="brand">
+        <img src="../../../assets/icons/logo.png" alt="" />
+        <span>Ahmad Adeel</span>
+        <span class="brand-sep">/</span>
+        <span>Monitify Docs</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="https://github.com/Ethaniko/monitify" target="_blank" rel="noopener noreferrer" class="topbar-link">GitHub</a>
+        <a href="../../../" class="topbar-link">Portfolio</a>
+        <button type="button" class="theme-btn" id="themeToggle">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="nav-label">Monitify</div>
+      <a href="../">Overview</a>
+      <a href="./" class="active">Installation Guide</a>
+      <a href="../commands/">CLI Commands</a>
+      <a href="../api/">API &amp; Storage</a>
+    </aside>
+
+    <main class="content">
+      <div class="kicker">Installation Guide</div>
+      <h1>Install Monitify</h1>
+      <p class="lead">Deploy the self-hosted web panel with Docker Compose, install the CLI agent on each server running cron jobs, and connect them with an API key.</p>
+
+      <h2>Requirements</h2>
+      <ul>
+        <li><strong>CLI server</strong>: Node.js <code>&gt;= 24.0.0</code> (Linux recommended for full POSIX process-group and crontab support).</li>
+        <li><strong>Panel server</strong>: Docker &amp; Docker Compose v2.</li>
+      </ul>
+
+      <h2>1. Deploy the Panel &amp; Postgres</h2>
+
+      <h3>Option A: Using the published Docker image (recommended)</h3>
+      <p>Save this as <code>docker-compose.yml</code>, replace <code>POSTGRES_PASSWORD</code>, and start it:</p>
+      <div class="code-block"><pre>services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: monitify
+      POSTGRES_USER: monitify
+      POSTGRES_PASSWORD: change_this_to_a_strong_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monitify -d monitify"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  panel:
+    image: ghcr.io/ethaniko/monitify-panel:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://monitify:change_this_to_a_strong_password@db:5432/monitify
+      TRUST_PROXY: "false"
+      COOKIE_SECURE: "false"
+      RETENTION_DAYS: 30
+
+volumes:
+  pgdata:</pre></div>
+      <div class="code-block"><pre>docker compose up -d</pre></div>
+
+      <h3>Option B: Build from source</h3>
+      <p>Clone the repository, configure your environment file, and start the stack:</p>
+      <div class="code-block"><pre>git clone https://github.com/Ethaniko/monitify.git
+cd monitify
+cp .env.example .env
+# Edit POSTGRES_PASSWORD in .env
+docker compose up -d --build</pre></div>
+
+      <p>Open <code>http://YOUR_SERVER_IP:3000</code> in your browser. On first visit you will be prompted to create your admin account (or pre-seed it with <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> in <code>.env</code>).</p>
+
+      <div class="callout">
+        <strong>Using HTTPS &amp; a custom domain:</strong> Point your domain DNS record to your server, set your custom domain in <strong>Settings</strong>, and proxy HTTPS with Caddy (or Nginx) to port <code>3000</code>. When behind HTTPS, set <code>TRUST_PROXY=true</code> and <code>COOKIE_SECURE=true</code> in <code>.env</code> and restart the panel.
+      </div>
+
+      <div class="code-block"><pre># Example Caddyfile
+monitify.yourdomain.com {
+    reverse_proxy localhost:3000
+}</pre></div>
+
+      <h2>2. Install the CLI</h2>
+      <h3>Option A: Install via npm</h3>
+      <div class="code-block"><pre>npm install -g monitify
+monitify help</pre></div>
+
+      <h3>Option B: Install from source</h3>
+      <div class="code-block"><pre>git clone https://github.com/Ethaniko/monitify.git
+cd monitify/cli
+chmod +x bin/monitify.js
+npm link
+monitify help</pre></div>
+
+      <h2>3. Connect the CLI to your Panel</h2>
+      <ol>
+        <li>Open the panel → <strong>API Keys</strong> → click <strong>Create key</strong>.</li>
+        <li>Copy the command shown once on screen and run it on your server:</li>
+      </ol>
+      <div class="code-block"><pre>monitify connect --url https://monitify.yourdomain.com --token mk_your_key_here</pre></div>
+
+      <h2>4. Verify with a test run</h2>
+      <div class="code-block"><pre>monitify doctor
+monitify run --verbose --job backup-ok -- echo "backup complete"
+monitify run --verbose --job sync-media -- sh -c "echo 'No space left on device' >&amp;2; exit 1"
+monitify history</pre></div>
+      <div class="callout ok">
+        Refresh the panel — both jobs and their logs will appear in <strong>Overview</strong>, <strong>Jobs</strong>, and <strong>History</strong> immediately.
+      </div>
+
+      <h2>5. Wrap your existing crontab</h2>
+      <p>Preview changes safely first, then apply:</p>
+      <div class="code-block"><pre>monitify import --dry-run
+monitify import</pre></div>
+      <p>To revert back to your original crontab at any time:</p>
+      <div class="code-block"><pre>monitify restore --list
+monitify restore --dry-run
+monitify restore</pre></div>
+
+      <h2>Resetting an admin password</h2>
+      <p>Run this inside the <code>monitify</code> directory on your panel server:</p>
+      <div class="code-block"><pre>docker compose exec panel node -e '
+import("./src/auth.js").then(async ({ hashPassword }) =&gt; {
+  const { pool } = await import("./src/db.js");
+  const email = "admin@example.com";
+  const newPassword = "YOUR_NEW_STRONG_PASSWORD";
+  const res = await pool.query(
+    "UPDATE users SET password_hash = $1 WHERE email = $2 RETURNING id, email",
+    [hashPassword(newPassword), email.trim().toLowerCase()]
+  );
+  if (res.rowCount &gt; 0) {
+    await pool.query("DELETE FROM sessions WHERE user_id = $1", [res.rows[0].id]);
+    console.log("Password updated for:", res.rows[0].email);
+  }
+  await pool.end();
+});
+'</pre></div>
+
+      <div class="page-nav">
+        <a href="../">← Overview</a>
+        <a href="../commands/">CLI Commands →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Built by <a href="../../../">Ahmad Adeel</a></span>
+    <span>MIT License · github.com/Ethaniko/monitify</span>
+  </footer>
+
+  <script src="../../docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitify Docs — Cron Job Run Recorder | Ahmad Adeel</title>
+  <meta name="description" content="Official documentation for Monitify — a Node 24 CLI and self-hosted Postgres panel for recording cron job runs, exit codes, duration, and output." />
+  <link rel="canonical" href="https://ahmadadeel.com/docs/monitify/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../docs.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../" class="brand">
+        <img src="../../assets/icons/logo.png" alt="" />
+        <span>Ahmad Adeel</span>
+        <span class="brand-sep">/</span>
+        <span>Monitify Docs</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="https://github.com/Ethaniko/monitify" target="_blank" rel="noopener noreferrer" class="topbar-link">GitHub</a>
+        <a href="../../" class="topbar-link">Portfolio</a>
+        <button type="button" class="theme-btn" id="themeToggle">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="nav-label">Monitify</div>
+      <a href="./" class="active">Overview</a>
+      <a href="install/">Installation Guide</a>
+      <a href="commands/">CLI Commands</a>
+      <a href="api/">API &amp; Storage</a>
+    </aside>
+
+    <main class="content">
+      <div class="kicker">Documentation · v0.1.0</div>
+      <h1>Monitify</h1>
+      <p class="lead">Run recorder and self-hosted dashboard for cron jobs. Wrap any scheduled command on Linux to capture exit status, duration, and output without changing your existing scripts.</p>
+
+      <div class="btn-row">
+        <a href="install/" class="btn primary">Installation Guide</a>
+        <a href="commands/" class="btn">CLI Commands</a>
+        <a href="https://github.com/Ethaniko/monitify" target="_blank" rel="noopener noreferrer" class="btn">View on GitHub</a>
+      </div>
+
+      <h2>How it works</h2>
+      <div class="code-block"><pre>02:00  cron triggers backup-db
+          ↓
+       monitify runs it and captures exit code, duration, stdout, stderr
+          ↓
+       saved locally (~/.monitify/runs.jsonl) and sent to the panel API
+          ↓
+09:00  open the panel or run `monitify history`</pre></div>
+
+      <h2>Explore the docs</h2>
+      <div class="grid-cards">
+        <a href="install/" class="doc-card">
+          <strong>Installation Guide</strong>
+          <span>Install the CLI via npm or source, deploy the panel with Docker Compose, and connect a custom domain.</span>
+        </a>
+        <a href="commands/" class="doc-card">
+          <strong>CLI Commands</strong>
+          <span>Flags, defaults, and examples for run, history, connect, import, restore, flush, status, and doctor.</span>
+        </a>
+        <a href="api/" class="doc-card">
+          <strong>API &amp; Storage</strong>
+          <span>RunRecord JSON payload, runId deduplication, authentication, local files, and POSIX permissions.</span>
+        </a>
+        <a href="https://github.com/Ethaniko/monitify" target="_blank" rel="noopener noreferrer" class="doc-card">
+          <strong>Source Code</strong>
+          <span>MIT licensed repository with CLI, Express/Postgres panel, Docker Compose, and automated tests.</span>
+        </a>
+      </div>
+
+      <h2>Key features</h2>
+      <ul>
+        <li><strong>Zero runtime dependencies</strong> on the CLI agent (pure Node.js 24+ built-ins).</li>
+        <li><strong>Safe crontab wrapping</strong>: handles quotes, inline env vars, <code>SHELL=/bin/bash</code>, and cron <code>%</code> stdin syntax with automatic backup and diff-based restore.</li>
+        <li><strong>Process-group cleanup &amp; FD drain</strong>: kills child trees on timeout and never hangs on background processes keeping pipes open.</li>
+        <li><strong>Secret redaction by default</strong>: masks tokens, passwords, and private keys before saving or transmitting output.</li>
+        <li><strong>Offline queue &amp; idempotent ingest</strong>: failed deliveries queue locally and auto-flush on the next successful run; Postgres deduplicates by <code>runId</code>.</li>
+        <li><strong>Self-hosted panel</strong>: Login/setup, Overview chart, Jobs (create from panel), History log viewer, API keys, Audit log, Light/Dark mode, and custom domain settings.</li>
+      </ul>
+
+      <div class="page-nav">
+        <span></span>
+        <a href="install/">Installation Guide →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Built by <a href="../../">Ahmad Adeel</a></span>
+    <span>MIT License · github.com/Ethaniko/monitify</span>
+  </footer>
+
+  <script src="../docs.js"></script>
+</body>
+</html>
