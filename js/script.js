@@ -195,8 +195,14 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 40px 0px' }
     );
-    revealTargets.forEach((el) => observer.observe(el));
+    revealTargets.forEach((el) => {
+      if (el.getBoundingClientRect().top <= window.innerHeight + 40) {
+        el.classList.add('is-visible');
+      } else {
+        observer.observe(el);
+      }
+    });
   }
 })();

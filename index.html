@@ -7,7 +7,6 @@
   <title>Ahmad Adeel Dev | Full-Stack Developer Portfolio</title>
   <meta name="title" content="Ahmad Adeel Dev | Full-Stack Developer Portfolio" />
   <meta name="description" content="Ahmad Adeel (Ahmad Adeel Dev), also known as Ethaniko, is a full-stack developer building web applications with React, Node.js, JavaScript, and Python. Explore his portfolio, projects, and experience." />
-  <meta name="keywords" content="Ahmad Adeel, Ahmad Adeel Dev, Ahmad Adeel developer, Ahmad Adeel portfolio, Ethaniko, full-stack developer, web developer, React developer, Node.js developer, JavaScript developer, Pakistan developer" />
   <meta name="author" content="Ahmad Adeel" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ahmadadeel.com/" />
@@ -42,10 +41,9 @@
     ],
     "worksFor": [
       { "@type": "Organization", "name": "UptimeMonitify", "url": "https://uptimemonitify.com" },
-      { "@type": "Organization", "name": "Centnodes", "url": "https://centnodes.com" },
-      { "@type": "Organization", "name": "Ferramentum", "url": "https://ferramentum.se" }
+      { "@type": "Organization", "name": "Centnodes", "url": "https://centnodes.com" }
     ],
-    "knowsAbout": ["React", "JavaScript", "Node.js", "Python", "MySQL", "REST APIs"]
+    "knowsAbout": ["React", "JavaScript", "Node.js", "Express.js", "Python", "MySQL", "PostgreSQL", "Docker", "REST APIs"]
   }
   </script>
 
@@ -88,7 +86,7 @@
           <div class="nav-menu-panel" id="projectsMenu" role="menu" aria-label="Featured projects">
             <a href="https://centnodes.com" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
               <span class="menu-title">Centnodes <span class="menu-tag">Featured</span></span>
-              <span class="menu-desc">React.js platform UI backed by Laravel</span>
+              <span class="menu-desc">React.js platform UI backed by a Laravel API</span>
             </a>
             <a href="https://uptimemonitify.com" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
               <span class="menu-title">UptimeMonitify</span>
@@ -99,8 +97,8 @@
               <span class="menu-desc">Cron job run recorder CLI &amp; Docker panel</span>
             </a>
             <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
-              <span class="menu-title">Ferramentum Store</span>
-              <span class="menu-desc">Full-stack e-commerce with Express &amp; MySQL</span>
+              <span class="menu-title">Ferramentum Store <span class="menu-tag menu-tag--muted">Past</span></span>
+              <span class="menu-desc">Tools &amp; building supplies e-commerce</span>
             </a>
             <a href="https://github.com/ethaniko/portfolio" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
               <span class="menu-title">Portfolio Website</span>
@@ -151,7 +149,7 @@
     <div class="drawer-foot">
       <span class="drawer-status">
         <span class="dot-live" aria-hidden="true"></span>
-        Open to work
+        Open to freelance &amp; contract
       </span>
       <a href="mailto:info@ahmadadeel.com" class="drawer-mail">info@ahmadadeel.com</a>
     </div>
@@ -162,8 +160,6 @@
       <div class="stage-bg stage-bg--hero" aria-hidden="true"></div>
 
       <div class="stage-inner hero-inner">
-        <div class=" enter">
-        </div>
         <h1 class="hero-title enter">Full-stack developer building from schema to interface</h1>
 
         <div class="hero-actions enter enter--d1">
@@ -177,8 +173,6 @@
               <span></span><span></span><span></span>
             </div>
             <div class="console-url">my.centnodes.com / dashboard</div>
-            <div class="console-status">
-            </div>
           </div>
 
           <div class="panel-shell">
@@ -198,7 +192,7 @@
             <div class="panel-main">
               <div class="panel-header">
                 <div>
-                  <span class="panel-subtitle">Client panel · React.js + Laravel</span>
+                  <span class="panel-subtitle">Client panel · React UI backed by Laravel API</span>
                   <strong>Overview</strong>
                 </div>
                 <span class="panel-badge">Hourly billing</span>
@@ -261,7 +255,7 @@
         <div class="stage-heading" data-reveal>
           <h2>Complete web applications, built end to end</h2>
           <p>
-            I’m Ahmad Adeel, known online as Ethaniko — a 17-year-old full-stack developer. Alongside school, I founded UptimeMonitify, work as a Junior Developer at Centnodes, and lead development at Ferramentum.
+            I’m Ahmad Adeel, known online as Ethaniko — a 17-year-old full-stack developer. Alongside school, I founded UptimeMonitify and work as a Junior Developer at Centnodes. Previously, I led development for Ferramentum and Menoxia.
           </p>
         </div>
 
@@ -324,9 +318,11 @@
 <span class="c-key">age:</span> <span class="c-hi">17</span>
 <span class="c-key">availability:</span> <span class="c-hi">open_to_work</span>
 
-<span class="c-key">roles:</span>
+<span class="c-key">active_roles:</span>
   - <span class="c-str">Founder &amp; Full-Stack @ UptimeMonitify</span>
   - <span class="c-str">Junior Developer @ Centnodes</span>
+
+<span class="c-key">past_roles:</span>
   - <span class="c-str">Lead Developer @ Ferramentum</span>
   - <span class="c-str">Lead Developer @ Menoxia</span>
 
@@ -352,7 +348,7 @@
         <div class="stage-heading stage-heading--left" data-reveal>
           <h2>Centnodes: responsive React platform UI</h2>
           <p>
-            Featured work as Junior Developer at Centnodes — building reusable React.js components and responsive interfaces powered by a Laravel backend.
+            Featured work as Junior Developer at Centnodes — building reusable React.js components and responsive client panel interfaces backed by a Laravel API.
           </p>
           <a href="https://centnodes.com" target="_blank" rel="noopener noreferrer" class="btn btn-quiet stage-cta">
             Visit centnodes.com
@@ -383,8 +379,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
             </span>
             <span class="flow-label">03 · Backend</span>
-            <strong>Laravel</strong>
-            <span class="flow-meta">API &amp; server logic</span>
+            <strong>Laravel API</strong>
+            <span class="flow-meta">API integration</span>
           </div>
           <span class="flow-line" aria-hidden="true"></span>
           <div class="flow-node flow-node--accent">
@@ -413,12 +409,13 @@
             <div class="console-chrome">
               <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
               <div class="console-url">uptimemonitify.com</div>
+              <div class="console-status"><span class="status-live">Active</span></div>
             </div>
             <div class="mini-body">
               <div class="mini-stat-row">
                 <div>
                   <span class="mini-label">Role</span>
-                  <strong class="mini-gold">Founder</strong>
+                  <strong class="mini-val">Founder</strong>
                 </div>
                 <div>
                   <span class="mini-label">Stack</span>
@@ -442,18 +439,19 @@
         <div class="duo-inner">
           <div class="duo-text">
             <h2>Ferramentum Store</h2>
-            <p>Full-stack e-commerce platform with a React frontend, Express API, and MySQL database for digital products.</p>
+            <p>Full-stack e-commerce platform for Swedish tools and building supplies, built with a React storefront, Express API, and MySQL database.</p>
           </div>
 
           <div class="console-window mini-window">
             <div class="console-chrome">
               <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
               <div class="console-url">ferramentum.se</div>
+              <div class="console-status"><span>Past</span></div>
             </div>
             <div class="mini-body">
               <div class="diff-line diff-add">+ React storefront · JavaScript</div>
               <div class="diff-line diff-add">+ Express.js REST API endpoints</div>
-              <div class="diff-line">+ MySQL schema &amp; deployment</div>
+              <div class="diff-line diff-add">+ MySQL schema &amp; deployment</div>
               <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer" class="mini-link">
                 Open ferramentum.se
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -475,9 +473,9 @@
           <p>
             Cron job run recorder and self-hosted PostgreSQL panel. A zero-dependency Node.js 24 CLI wraps scheduled jobs, captures exit codes, duration, and output with secret redaction, and ships recordings via Docker Compose.
           </p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <div class="btn-group">
             <a href="docs/monitify/" class="btn btn-primary">Read docs</a>
-            <a href="https://github.com/Ethaniko/monitify" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">
+            <a href="https://github.com/ethaniko/monitify" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">
               View on GitHub
             </a>
           </div>
@@ -490,9 +488,9 @@
           </div>
           <div class="mini-body">
             <div class="diff-line diff-add">$ monitify run --job backup-db -- ./backup.sh</div>
-            <div class="diff-line diff-add">+ OK      backup-db     21ms   pg_dump complete: 42.1 MB</div>
-            <div class="diff-line">+ FAILED  sync-media    21ms   No space left on device</div>
-            <div class="diff-line">+ TIMEOUT cleanup-tmp   1.02s  exit 124</div>
+            <div class="diff-line diff-add">OK      backup-db     21ms   pg_dump complete: 42.1 MB</div>
+            <div class="diff-line">FAILED  sync-media    21ms   No space left on device</div>
+            <div class="diff-line">TIMEOUT cleanup-tmp   1.02s  exit 124</div>
             <a href="docs/monitify/install/" class="mini-link">
               Installation guide
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -511,8 +509,8 @@
         <div class="console-window exp-window" data-reveal>
           <div class="console-chrome">
             <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="console-url">experience / active</div>
-            <div class="console-status"><span>4 roles</span></div>
+            <div class="console-url">experience / timeline</div>
+            <div class="console-status"><span>2 active · 2 past</span></div>
           </div>
 
           <div class="exp-rows">
@@ -523,13 +521,13 @@
                 </div>
                 <div class="exp-info">
                   <h3>Junior Developer · <a href="https://centnodes.com" target="_blank" rel="noopener noreferrer">Centnodes</a></h3>
-                  <span class="exp-date">Present</span>
+                  <span class="exp-date exp-date--active">Active</span>
                 </div>
               </div>
               <ul class="exp-list">
-                <li>Built reusable frontend components in React</li>
-                <li>Designed and implemented responsive UI for the platform ecosystem</li>
-                <li>Collaborated in a live production environment with version control</li>
+                <li>Built reusable React.js components and responsive client panel views backed by a Laravel API</li>
+                <li>Maintained unified interface patterns across VPS, web hosting, game server, and billing pages</li>
+                <li>Shipped production updates in a live team workflow using Git version control</li>
               </ul>
             </article>
 
@@ -540,41 +538,41 @@
                 </div>
                 <div class="exp-info">
                   <h3>Founder &amp; Full-Stack Developer · <a href="https://uptimemonitify.com" target="_blank" rel="noopener noreferrer">UptimeMonitify</a></h3>
-                  <span class="exp-date">Present</span>
+                  <span class="exp-date exp-date--active">Active</span>
                 </div>
               </div>
               <ul class="exp-list">
-                <li>Built distributed HTTP, SSL, and cron/heartbeat monitoring wings with Node.js and MySQL</li>
-                <li>Developed the React control panel, public status pages, and Kelviq subscription billing</li>
-                <li>Implemented real-time Discord, Telegram, and Email incident alerting</li>
+                <li>Built and shipped a live production SaaS for HTTP, SSL, and cron/heartbeat monitoring with Node.js and MySQL</li>
+                <li>Developed the React control panel, public status pages, and Kelviq subscription billing end to end</li>
+                <li>Implemented real-time incident alerting across Discord, Telegram, and Email</li>
               </ul>
             </article>
 
-            <article class="exp-row">
+            <article class="exp-row exp-row--past">
               <div class="exp-head">
                 <div class="exp-logo">
                   <img src="assets/logos/ferramentum-logo.png" alt="Ferramentum logo" width="24" height="24" />
                 </div>
                 <div class="exp-info">
                   <h3>Lead Developer · <a href="https://ferramentum.se" target="_blank" rel="noopener noreferrer">Ferramentum</a></h3>
-                  <span class="exp-date">Present</span>
+                  <span class="exp-date">Past · Archived</span>
                 </div>
               </div>
               <ul class="exp-list">
-                <li>Full-stack leadership: React frontend and RESTful API backend for e-commerce</li>
-                <li>Architected database schema and Express.js API endpoints</li>
-                <li>Managed technical decisions on stack, performance, and security</li>
+                <li>Led full-stack development for a Swedish tools and building supplies e-commerce store</li>
+                <li>Architected the MySQL database schema, Express.js REST API, and React storefront</li>
+                <li>Handled technical decisions across performance, deployment, and security</li>
               </ul>
             </article>
 
-            <article class="exp-row">
+            <article class="exp-row exp-row--past">
               <div class="exp-head">
                 <div class="exp-logo">
                   <img src="assets/logos/menoxia-logo.png" alt="Menoxia Minecraft Server logo" width="24" height="24" />
                 </div>
                 <div class="exp-info">
                   <h3>Lead Developer · Menoxia Minecraft Server</h3>
-                  <span class="exp-date">Present</span>
+                  <span class="exp-date">Past · Archived</span>
                 </div>
               </div>
               <ul class="exp-list">
@@ -588,7 +586,7 @@
         <div class="stage-heading stage-heading--side" data-reveal data-delay="1">
           <h2>Shipping real production work</h2>
           <p>
-            Balancing school with active roles across SaaS monitoring, platform UI, e-commerce, and multiplayer server systems.
+            Balancing school with active production work across SaaS monitoring and platform UI, alongside earlier e-commerce and game server projects.
           </p>
         </div>
       </div>
@@ -610,7 +608,7 @@
 
       <div class="ending-call" data-reveal>
         <h2>Have a project in mind?</h2>
-        <p>Frontend, backend, or a full-stack application — open to collaboration and challenging opportunities.</p>
+        <p>Frontend, backend, or a full-stack application — open to freelance and contract work, collaboration, and new opportunities.</p>
         <div class="ending-actions">
           <a href="mailto:info@ahmadadeel.com" class="btn btn-primary btn-lg">Send email</a>
           <button type="button" class="btn btn-quiet btn-lg copy-btn" id="copyEmail" data-email="info@ahmadadeel.com">

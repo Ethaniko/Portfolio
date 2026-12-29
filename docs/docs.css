@@ -447,6 +447,28 @@ tr:last-child td {
   color: var(--muted);
 }
 
+.shell--narrow {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 980px;
+}
+
+.doc-version {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent-hi);
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.table-link {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.footer--narrow {
+  max-width: 980px;
+}
+
 @media (max-width: 860px) {
   .shell {
     grid-template-columns: 1fr;

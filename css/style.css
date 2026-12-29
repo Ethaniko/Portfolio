@@ -228,13 +228,12 @@ html.light .nav-drop.is-open .nav-drop-trigger {
   position: absolute;
   top: calc(100% + 14px);
   left: 50%;
+  z-index: 100;
   transform: translateX(-50%) translateY(6px);
   width: 480px;
   padding: 10px;
   border-radius: 14px;
-  background: rgba(12, 12, 14, 0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #0c0c0e;
   border: 1px solid var(--line-strong);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56);
   display: grid;
@@ -247,7 +246,7 @@ html.light .nav-drop.is-open .nav-drop-trigger {
 }
 
 html.light .nav-menu-panel {
-  background: rgba(255, 255, 255, 0.98);
+  background: #ffffff;
   box-shadow: 0 20px 48px rgba(15, 17, 21, 0.12);
 }
 
@@ -290,6 +289,10 @@ html.light .menu-item:hover {
   font-size: 10.5px;
   font-weight: 400;
   color: var(--accent-hi);
+}
+
+.menu-tag--muted {
+  color: var(--muted);
 }
 
 .menu-desc {
@@ -430,11 +433,10 @@ main {
   margin-bottom: var(--edge);
 }
 
-.stage-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
+.btn-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .stage-bg {
@@ -581,24 +583,6 @@ html.light .stage-bg--ending {
   text-align: center;
 }
 
-.hero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 14px;
-  margin-bottom: 24px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.04);
-  font-size: 13px;
-  color: var(--body);
-}
-
-html.light .hero-pill {
-  background: rgba(15, 17, 21, 0.04);
-}
-
 .hero-title {
   max-width: 780px;
   margin: 0 auto;
@@ -656,10 +640,6 @@ html.light .flow-node--accent .flow-icon {
   border-color: rgba(180, 83, 9, 0.28);
 }
 
-html.light .nav-overlay {
-  background: rgba(15, 17, 21, 0.28);
-}
-
 html.light .diff-add {
   background: rgba(5, 150, 105, 0.08);
 }
@@ -705,11 +685,8 @@ html.light .diff-add {
   flex-shrink: 0;
 }
 
-.dash-body {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.status-live {
+  color: var(--ok);
 }
 
 .dash-kpis {
@@ -1000,12 +977,6 @@ html.light .btn-quiet:hover {
   border-color: rgba(15, 17, 21, 0.24);
 }
 
-html.light .nav-inner {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(15, 17, 21, 0.12);
-  box-shadow: 0 8px 24px rgba(15, 17, 21, 0.07);
-}
-
 @media (max-width: 720px) {
   .panel-shell {
     grid-template-columns: 1fr;
@@ -1155,13 +1126,6 @@ html.light .nav-inner {
   margin-bottom: 4px;
 }
 
-.mini-gold {
-  font-family: var(--display);
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--text);
-}
-
 .mini-val {
   font-family: var(--display);
   font-size: 20px;
@@ -1218,10 +1182,19 @@ html.light .nav-inner {
 .exp-row {
   padding: 20px;
   border-top: 1px solid var(--line);
+  transition: opacity 160ms var(--ease);
 }
 
 .exp-row:first-child {
   border-top: 0;
+}
+
+.exp-row--past {
+  opacity: 0.78;
+}
+
+.exp-row--past:hover {
+  opacity: 1;
 }
 
 .exp-head {
@@ -1270,6 +1243,10 @@ html.light .nav-inner {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--muted);
+}
+
+.exp-date--active {
+  color: var(--ok);
 }
 
 .exp-list {
@@ -1505,12 +1482,12 @@ html.light .ending-actions .btn-quiet:hover {
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+  transform: translateY(8px);
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
 }
 
 [data-reveal][data-delay='1'] {
-  transition-delay: 80ms;
+  transition-delay: 40ms;
 }
 
 [data-reveal].is-visible {
@@ -1613,8 +1590,12 @@ html.light .ending-actions .btn-quiet:hover {
     display: block;
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: 44;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1622,7 +1603,7 @@ html.light .ending-actions .btn-quiet:hover {
   }
 
   html.light .nav-overlay {
-    background: rgba(15, 17, 21, 0.28);
+    background: rgba(15, 17, 21, 0.56);
   }
 
   .nav-overlay.open {
@@ -1738,13 +1719,6 @@ html.light .ending-actions .btn-quiet:hover {
 
   .hero-inner {
     padding-top: 48px;
-  }
-
-  .hero-pill {
-    font-size: 12px;
-    height: 30px;
-    padding: 0 12px;
-    margin-bottom: 20px;
   }
 
   .hero-title {
@@ -1890,6 +1864,47 @@ html.light .ending-actions .btn-quiet:hover {
     margin: 20px auto 40px;
     font-size: 11.5px;
   }
+}
+
+.error-stage {
+  min-height: calc(100svh - 92px);
+  display: grid;
+  place-items: center;
+  margin-bottom: 0;
+}
+
+.error-inner {
+  text-align: center;
+  max-width: 560px;
+}
+
+.error-code {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent-hi);
+}
+
+.error-title {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.error-copy {
+  margin: 0 0 28px;
+  color: var(--body);
+  font-size: 16px;
+}
+
+.error-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

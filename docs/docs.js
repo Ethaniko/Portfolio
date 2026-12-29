@@ -1,6 +1,6 @@
 (function () {
   const root = document.documentElement;
-  const saved = localStorage.getItem("portfolio_theme") || localStorage.getItem("theme");
+  const saved = localStorage.getItem("theme") || localStorage.getItem("portfolio_theme");
   if (saved === "light") {
     root.classList.add("light");
     root.classList.remove("dark");
@@ -16,7 +16,7 @@
   toggleBtn?.addEventListener("click", function () {
     const isLight = root.classList.toggle("light");
     root.classList.toggle("dark", !isLight);
-    localStorage.setItem("portfolio_theme", isLight ? "light" : "dark");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
     syncLabel();
   });
 

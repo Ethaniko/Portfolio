@@ -6,6 +6,19 @@
   <title>Documentation — Ahmad Adeel</title>
   <meta name="description" content="Technical documentation and installation guides for open-source tools and projects built by Ahmad Adeel (Ethaniko)." />
   <link rel="canonical" href="https://ahmadadeel.com/docs/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://ahmadadeel.com/docs/" />
+  <meta property="og:site_name" content="Ahmad Adeel" />
+  <meta property="og:title" content="Documentation — Ahmad Adeel" />
+  <meta property="og:description" content="Technical documentation and installation guides for open-source tools and projects built by Ahmad Adeel (Ethaniko)." />
+  <meta property="og:image" content="https://ahmadadeel.com/og-image.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Documentation — Ahmad Adeel" />
+  <meta name="twitter:description" content="Technical documentation and installation guides for open-source tools and projects built by Ahmad Adeel (Ethaniko)." />
+  <meta name="twitter:image" content="https://ahmadadeel.com/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
@@ -22,14 +35,14 @@
         <span>Docs</span>
       </a>
       <div class="topbar-actions">
-        <a href="https://github.com/Ethaniko" target="_blank" rel="noopener noreferrer" class="topbar-link">GitHub</a>
+        <a href="https://github.com/ethaniko" target="_blank" rel="noopener noreferrer" class="topbar-link">GitHub</a>
         <a href="../" class="topbar-link">Portfolio</a>
         <button type="button" class="theme-btn" id="themeToggle">Light</button>
       </div>
     </div>
   </header>
 
-  <div class="shell" style="grid-template-columns: minmax(0, 1fr); max-width: 980px;">
+  <div class="shell shell--narrow">
     <main class="content">
       <div class="kicker">Documentation Hub</div>
       <h1>Project Docs</h1>
@@ -38,7 +51,7 @@
       <h2>Available documentation</h2>
       <div class="grid-cards">
         <a href="monitify/" class="doc-card">
-          <strong>Monitify <span style="font-family:var(--mono);font-size:11px;color:var(--accent-hi);font-weight:500;margin-left:6px;">v0.1.0</span></strong>
+          <strong>Monitify <span class="doc-version">v0.1.0</span></strong>
           <span>Cron job run recorder CLI (Node.js 24+) and self-hosted PostgreSQL panel with Docker Compose.</span>
         </a>
       </div>
@@ -48,19 +61,19 @@
         <table>
           <thead><tr><th>Page</th><th>What it covers</th></tr></thead>
           <tbody>
-            <tr><td><a href="monitify/" style="color:var(--text);font-weight:500;">Overview</a></td><td>How Monitify works and key capabilities</td></tr>
-            <tr><td><a href="monitify/install/" style="color:var(--text);font-weight:500;">Installation Guide</a></td><td>Docker Compose (GHCR image &amp; source), npm CLI install, custom domain, password reset</td></tr>
-            <tr><td><a href="monitify/commands/" style="color:var(--text);font-weight:500;">CLI Commands</a></td><td><code>run</code>, <code>history</code>, <code>connect</code>, <code>import</code>, <code>restore</code>, <code>flush</code>, <code>status</code>, <code>doctor</code></td></tr>
-            <tr><td><a href="monitify/api/" style="color:var(--text);font-weight:500;">API &amp; Storage</a></td><td><code>POST /api/v1/runs</code>, <code>RunRecord</code> schema, local file permissions, env vars</td></tr>
+            <tr><td><a href="monitify/" class="table-link">Overview</a></td><td>How Monitify works and key capabilities</td></tr>
+            <tr><td><a href="monitify/install/" class="table-link">Installation Guide</a></td><td>Docker Compose (GHCR image &amp; source), npm CLI install, custom domain, password reset</td></tr>
+            <tr><td><a href="monitify/commands/" class="table-link">CLI Commands</a></td><td><code>run</code>, <code>history</code>, <code>connect</code>, <code>import</code>, <code>restore</code>, <code>flush</code>, <code>status</code>, <code>doctor</code></td></tr>
+            <tr><td><a href="monitify/api/" class="table-link">API &amp; Storage</a></td><td><code>POST /api/v1/runs</code>, <code>RunRecord</code> schema, local file permissions, env vars</td></tr>
           </tbody>
         </table>
       </div>
     </main>
   </div>
 
-  <footer class="footer" style="max-width: 980px;">
+  <footer class="footer footer--narrow">
     <span>Built by <a href="../">Ahmad Adeel</a></span>
-    <span>github.com/Ethaniko</span>
+    <span>github.com/ethaniko</span>
   </footer>
 
   <script src="docs.js"></script>

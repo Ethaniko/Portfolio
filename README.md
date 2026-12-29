@@ -18,9 +18,11 @@ Live site: [ahmadadeel.com](https://ahmadadeel.com)
 ```text
 .
 ├── index.html          # Markup, SEO metadata, Open Graph, JSON-LD
+├── 404.html            # Not-found page (avoids soft 404s)
 ├── favicon.ico
 ├── robots.txt
 ├── sitemap.xml
+├── docs/               # Project documentation hub (including Monitify)
 ├── css/
 │   └── style.css       # Layout, dark/light themes, responsive rules
 ├── js/
