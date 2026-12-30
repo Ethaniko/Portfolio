@@ -160,6 +160,110 @@
     });
   }
 
+  const inquiryForm = document.getElementById('inquiryForm');
+  const inquiryName = document.getElementById('inquiryName');
+  const inquiryEmail = document.getElementById('inquiryEmail');
+  const inquiryMessage = document.getElementById('inquiryMessage');
+  const serviceSelect = document.getElementById('serviceSelect');
+  const copyBriefBtn = document.getElementById('copyBrief');
+  const formFeedback = document.getElementById('formFeedback');
+  const contactEmail = copyBtn?.dataset.email || 'info@ahmadadeel.com';
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  document.querySelectorAll('[data-select-service]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (serviceSelect) serviceSelect.value = trigger.dataset.selectService;
+      if (inquiryName) {
+        setTimeout(() => inquiryName.focus({ preventScroll: true }), 420);
+      }
+    });
+  });
+
+  function setInvalid(field, invalid) {
+    if (!field) return;
+    if (invalid) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  }
+
+  function showFeedback(text) {
+    if (!formFeedback) return;
+    formFeedback.textContent = text;
+    formFeedback.hidden = false;
+  }
+
+  function formatBrief() {
+    const name = inquiryName.value.trim();
+    const email = inquiryEmail.value.trim();
+    const service = serviceSelect.value;
+    const message = inquiryMessage.value.trim();
+    const subject = name ? `${service} — ${name}` : service;
+    const lines = [
+      name && `Name: ${name}`,
+      email && `Email: ${email}`,
+      `Project: ${service}`,
+      message && '',
+      message
+    ].filter((line) => line !== false);
+
+    return { name, email, subject, body: lines.join('\n') };
+  }
+
+  if (inquiryForm) {
+    [inquiryName, inquiryEmail].forEach((input) => {
+      input.addEventListener('input', () => {
+        setInvalid(input, false);
+        if (!formFeedback.hidden && inquiryName.value.trim() && emailPattern.test(inquiryEmail.value.trim())) {
+          formFeedback.hidden = true;
+          formFeedback.textContent = '';
+        }
+      });
+    });
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { name, email, subject, body } = formatBrief();
+      const validEmail = emailPattern.test(email);
+
+      setInvalid(inquiryName, !name);
+      setInvalid(inquiryEmail, !validEmail);
+
+      if (!name || !email) {
+        showFeedback('Add your name and email so I can reply.');
+        (name ? inquiryEmail : inquiryName).focus();
+        return;
+      }
+      if (!validEmail) {
+        showFeedback('Enter a valid email address.');
+        inquiryEmail.focus();
+        return;
+      }
+
+      window.location.href =
+        `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showFeedback('Opening your email app. If nothing opens, copy the message for Discord.');
+    });
+  }
+
+  if (copyBriefBtn && inquiryForm) {
+    const label = copyBriefBtn.querySelector('.copy-label');
+    let resetTimer;
+    copyBriefBtn.addEventListener('click', async () => {
+      const { body } = formatBrief();
+      try {
+        await navigator.clipboard.writeText(body);
+        copyBriefBtn.classList.add('is-copied');
+        if (label) label.textContent = 'Copied';
+      } catch {
+        if (label) label.textContent = 'Copy failed';
+      }
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyBriefBtn.classList.remove('is-copied');
+        if (label) label.textContent = 'Copy for Discord';
+      }, 2000);
+    });
+  }
+
   const projectsDrop = document.getElementById('projectsDrop');
   const projectsTrigger = document.getElementById('projectsTrigger');
   if (projectsDrop && projectsTrigger) {
